@@ -6,8 +6,12 @@
     max-width: 400px;
     margin-top: 50px;
     border-style: groove;
-    border-color: var(--input-color);
     padding: 10px;
     border-color: var(--form-border-color);
     border-radius: 1%;
+}
+
+.previous-page-link{ /* Esta parte parece no estar fucnionando*/
+    margin-top: 20px;
+    font-size: 12px;
 }

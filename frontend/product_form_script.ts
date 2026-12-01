@@ -98,6 +98,8 @@ form?.addEventListener("submit", async(event)=>{
             method: "POST"
         }
     )
+
+    window.location.href = '/product_added_page.html'
     
 })
 

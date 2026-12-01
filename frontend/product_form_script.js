@@ -56,5 +56,6 @@ form?.addEventListener("submit", async (event) => {
     await fetch(`${FULL_APP_URL}/NewProductServlet?name=${productInfo.name}&flavour=${productInfo.flavor}&brand-id=${productInfo.brand}&product-type-id=${productInfo.type}&measurement=${productInfo.measurement}`, {
         method: "POST"
     });
+    window.location.href = '/product_added_page.html';
 });
 // Rellenar el Select de tipos de producto
