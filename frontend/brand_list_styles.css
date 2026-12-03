@@ -1,0 +1,28 @@
+h1{
+    text-align: center;
+}
+
+.container{
+    max-width: 500px;
+}
+
+.d-grid{
+    margin-top: 10px;
+}
+
+.input-group{
+    margin-top: 10px;
+}
+
+.table-button{
+    height: 20px;
+    width: 20px;
+}
+
+.edit-button{
+    background-image: url('images/box-arrow-in-down-left.svg');
+}
+
+.delete-button{
+    background-image: url('images/file-excel.svg');
+}
