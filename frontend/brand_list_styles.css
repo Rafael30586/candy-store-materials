@@ -21,8 +21,10 @@ h1{
 
 .edit-button{
     background-image: url('images/box-arrow-in-down-left.svg');
+    background-color: #0FB837;
 }
 
 .delete-button{
     background-image: url('images/file-excel.svg');
+    background-color: #F7674F;
 }
