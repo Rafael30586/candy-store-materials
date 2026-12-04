@@ -16,11 +16,14 @@ async function insertBrands() {
     let tableButton;
     for (let brand of brands) {
         row = document.createElement('tr');
+        row.setAttribute('class', 'body-row');
         headerCell = document.createElement('th');
         headerCell.setAttribute('scope', 'row');
+        headerCell.setAttribute('class', 'brand-id');
         headerCell.textContent = `${brand.id}`;
         row.appendChild(headerCell);
         dataCell = document.createElement('td');
+        dataCell.setAttribute('class', 'brand-name');
         dataCell.textContent = brand.name;
         row.appendChild(dataCell);
         dataCell = document.createElement('td');
@@ -34,6 +37,21 @@ async function insertBrands() {
         dataCell.appendChild(tableButton);
         row.appendChild(dataCell);
         bodyTable?.appendChild(row);
+    }
+}
+function removeBrandsExceptOne(brandId) {
+    const allRows = bodyTable?.querySelectorAll('tr');
+    let brandIdCell;
+    console.log(allRows);
+    if (allRows != undefined) {
+        for (let row of allRows) {
+            brandIdCell = row.querySelector('th');
+            if (brandIdCell.textContent === `${brandId}`) {
+                continue;
+            }
+            console.log(row);
+            row.remove();
+        }
     }
 }
 insertBrands();

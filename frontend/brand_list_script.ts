@@ -7,6 +7,7 @@ interface Brand{
 
 const bodyTable = document.getElementById('body-table')
 
+
 async function getBrands(): Promise<Brand[]>{
     const response = await fetch(`${FULL_APP_URL}/ShowBrandsServlet`)
     
@@ -29,12 +30,15 @@ async function insertBrands(){
 
     for(let brand of brands){
         row = document.createElement('tr')
+        row.setAttribute('class','body-row')
         headerCell = document.createElement('th')
         headerCell.setAttribute('scope','row')
+        headerCell.setAttribute('class','brand-id')
         headerCell.textContent = `${brand.id}`
         row.appendChild(headerCell)
 
         dataCell = document.createElement('td')
+        dataCell.setAttribute('class','brand-name')
         dataCell.textContent = brand.name
         row.appendChild(dataCell)
 
@@ -54,6 +58,24 @@ async function insertBrands(){
     }
 
 
+}
+
+function removeBrandsExceptOne(brandId: number){
+    const allRows = bodyTable?.querySelectorAll('tr')
+    let brandIdCell: HTMLTableCellElement
+
+    console.log(allRows)
+
+    if(allRows != undefined){
+        for(let row of allRows){
+            brandIdCell = row.querySelector('th') as HTMLTableCellElement
+            if(brandIdCell.textContent === `${brandId}`){
+                continue
+            }
+            console.log(row)
+            row.remove()
+        }
+    }
 }
 
 insertBrands()
