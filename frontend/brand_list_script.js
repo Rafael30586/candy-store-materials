@@ -1,9 +1,16 @@
 import { FULL_APP_URL } from './variables.js';
 const bodyTable = document.getElementById('body-table');
 const mainContainer = document.getElementById('main-container');
+async function editBrand(brandId, brandName) {
+    await fetch(`${FULL_APP_URL}/NewBrandServlet?brand-id=${brandId}&new-name=${brandName}`, {
+        method: 'PUT'
+    });
+    document.getElementById('edit-brand-form')?.remove();
+}
 function insertEditBrandForm(brandId, brandName) {
     const editBrandForm = document.createElement('form');
     editBrandForm.setAttribute('class', 'new-brand-form');
+    editBrandForm.setAttribute('id', 'edit-brand-form');
     mainContainer?.appendChild(editBrandForm);
     /*const h2Instruction = document.createElement('h2')
     h2Instruction.textContent = 'Brand edit form'
@@ -17,6 +24,7 @@ function insertEditBrandForm(brandId, brandName) {
     div.appendChild(newNameLabel);
     const newNameInput = document.createElement('input');
     newNameInput.setAttribute('class', 'form-control new-name-input');
+    newNameInput.setAttribute('name', 'newname');
     newNameInput.value = brandName;
     div.appendChild(newNameInput);
     const formTextDiv = document.createElement('div');
@@ -35,6 +43,14 @@ function insertEditBrandForm(brandId, brandName) {
     cancelButton.setAttribute('class', 'btn btn-secondary');
     cancelButton.textContent = 'Cancel';
     buttonContainer.appendChild(cancelButton);
+    editBrandForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(editBrandForm);
+        const newBrandName = Object.fromEntries(formData.entries());
+        console.log(newBrandName);
+        await editBrand(brandId, `${newBrandName.newname}`);
+        await insertBrands();
+    });
 }
 function removeBrandsExceptOne(brandId) {
     const allRows = bodyTable?.querySelectorAll('tr');
@@ -67,6 +83,7 @@ async function getBrands() {
     return brands;
 }
 async function insertBrands() {
+    bodyTable?.querySelector('tr')?.remove();
     const brands = await getBrands();
     let row;
     let headerCell;

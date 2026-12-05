@@ -8,10 +8,24 @@ interface Brand{
 const bodyTable = document.getElementById('body-table')
 const mainContainer = document.getElementById('main-container')
 
+async function editBrand(brandId:number, brandName: string){
+
+    await fetch(`${FULL_APP_URL}/NewBrandServlet?brand-id=${brandId}&new-name=${brandName}`,
+        {
+            method: 'PUT'
+        }
+    )
+
+    document.getElementById('edit-brand-form')?.remove()
+
+}
+
+
 function insertEditBrandForm(brandId: number, brandName: string){
 
     const editBrandForm = document.createElement('form')
     editBrandForm.setAttribute('class','new-brand-form')
+    editBrandForm.setAttribute('id','edit-brand-form')
     mainContainer?.appendChild(editBrandForm)
 
     /*const h2Instruction = document.createElement('h2')
@@ -29,6 +43,7 @@ function insertEditBrandForm(brandId: number, brandName: string){
 
     const newNameInput = document.createElement('input')
     newNameInput.setAttribute('class','form-control new-name-input')
+    newNameInput.setAttribute('name','newname')
     newNameInput.value = brandName
     div.appendChild(newNameInput)
 
@@ -52,7 +67,24 @@ function insertEditBrandForm(brandId: number, brandName: string){
     cancelButton.textContent = 'Cancel'
     buttonContainer.appendChild(cancelButton)
 
+    editBrandForm.addEventListener('submit',async (e)=>{
+        e.preventDefault()
+
+        const formData = new FormData(editBrandForm)
+
+        const newBrandName = Object.fromEntries(formData.entries())
+
+        console.log(newBrandName)
+
+        await editBrand(brandId,`${newBrandName.newname}`)
+
+        await insertBrands()
+    })
+
 }
+
+
+
  
 function removeBrandsExceptOne(brandId: number){
     const allRows = bodyTable?.querySelectorAll('tr')
@@ -96,6 +128,8 @@ async function getBrands(): Promise<Brand[]>{
 }
 
 async function insertBrands(){
+    bodyTable?.querySelector('tr')?.remove()
+
     const brands = await getBrands()
     
     let row: HTMLTableRowElement 
