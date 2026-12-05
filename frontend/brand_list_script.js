@@ -1,5 +1,41 @@
 import { FULL_APP_URL } from './variables.js';
 const bodyTable = document.getElementById('body-table');
+const mainContainer = document.getElementById('main-container');
+function insertEditBrandForm(brandId, brandName) {
+    const editBrandForm = document.createElement('form');
+    editBrandForm.setAttribute('class', 'new-brand-form');
+    mainContainer?.appendChild(editBrandForm);
+    /*const h2Instruction = document.createElement('h2')
+    h2Instruction.textContent = 'Brand edit form'
+    editBrandForm.appendChild(h2Instruction)*/
+    let div = document.createElement('div');
+    div.setAttribute('class', 'mb-3');
+    editBrandForm.appendChild(div);
+    const newNameLabel = document.createElement('label');
+    newNameLabel.setAttribute('class', 'form-label');
+    newNameLabel.textContent = 'New brand name';
+    div.appendChild(newNameLabel);
+    const newNameInput = document.createElement('input');
+    newNameInput.setAttribute('class', 'form-control new-name-input');
+    newNameInput.value = brandName;
+    div.appendChild(newNameInput);
+    const formTextDiv = document.createElement('div');
+    formTextDiv.setAttribute('class', 'form-text');
+    formTextDiv.textContent = 'Choose the new name for the brand';
+    div.appendChild(formTextDiv);
+    const buttonContainer = document.createElement('div');
+    buttonContainer.setAttribute('class', 'button-container');
+    editBrandForm.appendChild(buttonContainer);
+    const submitButton = document.createElement('button');
+    submitButton.setAttribute('class', 'btn btn-success');
+    submitButton.setAttribute('type', 'submit');
+    submitButton.textContent = 'Edit';
+    buttonContainer.appendChild(submitButton);
+    const cancelButton = document.createElement('button');
+    cancelButton.setAttribute('class', 'btn btn-secondary');
+    cancelButton.textContent = 'Cancel';
+    buttonContainer.appendChild(cancelButton);
+}
 function removeBrandsExceptOne(brandId) {
     const allRows = bodyTable?.querySelectorAll('tr');
     let brandIdCell;
@@ -11,12 +47,10 @@ function removeBrandsExceptOne(brandId) {
             brandIdCell = row.querySelector('th');
             if (brandIdCell.textContent === `${brandId}`) { // Desabilitar botones para editar y borrar
                 buttonCell = row.querySelector('.button-cell');
-                //buttonCell.remove()
                 buttons = buttonCell.querySelectorAll('button');
                 for (let button of buttons) {
                     button.remove();
                 }
-                // Continuar desde acá
                 continue;
             }
             //console.log(row)
@@ -58,6 +92,7 @@ async function insertBrands() {
         dataCell.appendChild(tableButton);
         tableButton.addEventListener('click', () => {
             removeBrandsExceptOne(brand.id);
+            insertEditBrandForm(brand.id, brand.name);
         });
         tableButton = document.createElement('button');
         tableButton.setAttribute('class', 'table-button delete-button');

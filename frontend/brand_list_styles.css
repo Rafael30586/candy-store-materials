@@ -1,3 +1,7 @@
+:root{
+    --form-background-color:#FFFFC2;
+}
+
 h1{
     text-align: center;
 }
@@ -29,4 +33,20 @@ h1{
 .delete-button{
     background-image: url('images/file-excel.svg');
     background-color: #F7674F;
+}
+
+.new-brand-form{
+    background-color: var(--form-background-color);
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.new-name-input{
+    background-color: var(--form-background-color);
+}
+
+.button-container{
+    width: 100%;
+    display: flex;
+    gap: 10px;
 }
