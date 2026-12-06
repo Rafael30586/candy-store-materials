@@ -12,9 +12,6 @@ function insertEditBrandForm(brandId, brandName) {
     editBrandForm.setAttribute('class', 'new-brand-form');
     editBrandForm.setAttribute('id', 'edit-brand-form');
     mainContainer?.appendChild(editBrandForm);
-    /*const h2Instruction = document.createElement('h2')
-    h2Instruction.textContent = 'Brand edit form'
-    editBrandForm.appendChild(h2Instruction)*/
     let div = document.createElement('div');
     div.setAttribute('class', 'mb-3');
     editBrandForm.appendChild(div);
@@ -61,7 +58,6 @@ function removeBrandsExceptOne(brandId) {
     let brandIdCell;
     let buttonCell;
     let buttons;
-    // console.log(allRows)
     if (allRows != undefined) {
         for (let row of allRows) {
             brandIdCell = row.querySelector('th');
@@ -73,7 +69,6 @@ function removeBrandsExceptOne(brandId) {
                 }
                 continue;
             }
-            //console.log(row)
             row.remove();
         }
     }
@@ -135,6 +130,14 @@ async function insertBrands() {
             yesButton.setAttribute('class', 'btn btn-success');
             buttonContainer.appendChild(yesButton);
             yesButton.textContent = 'Yes';
+            yesButton.addEventListener('click', async () => {
+                await fetch(`${FULL_APP_URL}/NewBrandServlet?brand-id=${brand.id}&definitive=0`, {
+                    method: 'DELETE'
+                });
+                // bodyTable?.querySelector('tr')?.remove()
+                container.remove();
+                insertBrands();
+            });
             // Convertir a este votón en escuchador de eventos
             const cancelButton = document.createElement('button');
             cancelButton.setAttribute('class', 'btn btn-secondary');

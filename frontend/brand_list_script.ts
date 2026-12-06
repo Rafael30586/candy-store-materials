@@ -28,10 +28,6 @@ function insertEditBrandForm(brandId: number, brandName: string){
     editBrandForm.setAttribute('id','edit-brand-form')
     mainContainer?.appendChild(editBrandForm)
 
-    /*const h2Instruction = document.createElement('h2')
-    h2Instruction.textContent = 'Brand edit form'
-    editBrandForm.appendChild(h2Instruction)*/
-
     let div = document.createElement('div')
     div.setAttribute('class','mb-3')
     editBrandForm.appendChild(div)
@@ -98,9 +94,6 @@ function removeBrandsExceptOne(brandId: number){
     let buttonCell: HTMLTableCellElement
     let buttons: NodeListOf<HTMLButtonElement>
      
-
-    // console.log(allRows)
-
     if(allRows != undefined){
         for(let row of allRows){
             brandIdCell = row.querySelector('th') as HTMLTableCellElement
@@ -115,7 +108,7 @@ function removeBrandsExceptOne(brandId: number){
         
                 continue
             }
-            //console.log(row)
+            
             row.remove()
         }
     }
@@ -192,6 +185,18 @@ async function insertBrands(){
             yesButton.setAttribute('class','btn btn-success')
             buttonContainer.appendChild(yesButton)
             yesButton.textContent = 'Yes'
+            yesButton.addEventListener('click',async()=>{
+                await fetch(`${FULL_APP_URL}/NewBrandServlet?brand-id=${brand.id}&definitive=0`,
+                    {
+                        method: 'DELETE'
+                    }
+                )
+
+                // bodyTable?.querySelector('tr')?.remove()
+                container.remove()
+
+                insertBrands()
+            })
 
             // Convertir a este votón en escuchador de eventos
             const cancelButton = document.createElement('button')
