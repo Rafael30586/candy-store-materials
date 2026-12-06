@@ -66,6 +66,12 @@ function insertEditBrandForm(brandId: number, brandName: string){
     cancelButton.setAttribute('class','btn btn-secondary')
     cancelButton.textContent = 'Cancel'
     buttonContainer.appendChild(cancelButton)
+    cancelButton.addEventListener('click', async()=>{
+        
+        editBrandForm.remove()
+
+        await insertBrands()
+    })
 
     editBrandForm.addEventListener('submit',async (e)=>{
         e.preventDefault()

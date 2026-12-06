@@ -43,6 +43,10 @@ function insertEditBrandForm(brandId, brandName) {
     cancelButton.setAttribute('class', 'btn btn-secondary');
     cancelButton.textContent = 'Cancel';
     buttonContainer.appendChild(cancelButton);
+    cancelButton.addEventListener('click', async () => {
+        editBrandForm.remove();
+        await insertBrands();
+    });
     editBrandForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const formData = new FormData(editBrandForm);
