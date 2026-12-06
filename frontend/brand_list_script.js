@@ -119,6 +119,28 @@ async function insertBrands() {
         tableButton.setAttribute('class', 'table-button delete-button');
         tableButton.setAttribute('title', 'Delete');
         dataCell.appendChild(tableButton);
+        tableButton.addEventListener('click', () => {
+            removeBrandsExceptOne(brand.id);
+            const container = document.createElement('div');
+            container.setAttribute('class', 'container delete-brand-options');
+            mainContainer?.appendChild(container);
+            const h6 = document.createElement('h6');
+            container.appendChild(h6);
+            h6.textContent = `Do you want to send ${brand.name} to the recycle bin?`;
+            const buttonContainer = document.createElement('div');
+            buttonContainer.setAttribute('class', 'button-container');
+            container.appendChild(buttonContainer);
+            // Convertir a este votón en escuchador de eventos
+            const yesButton = document.createElement('button');
+            yesButton.setAttribute('class', 'btn btn-success');
+            buttonContainer.appendChild(yesButton);
+            yesButton.textContent = 'Yes';
+            // Convertir a este votón en escuchador de eventos
+            const cancelButton = document.createElement('button');
+            cancelButton.setAttribute('class', 'btn btn-secondary');
+            buttonContainer.appendChild(cancelButton);
+            cancelButton.textContent = 'Cancel';
+        });
         row.appendChild(dataCell);
         bodyTable?.appendChild(row);
     }

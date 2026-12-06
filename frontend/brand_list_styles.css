@@ -45,6 +45,12 @@ h1{
     background-color: var(--form-background-color);
 }
 
+.delete-brand-options{
+    background-color: var(--form-background-color);
+    padding: 10px;
+    border-radius: 5px;
+}
+
 .button-container{
     width: 100%;
     display: flex;
