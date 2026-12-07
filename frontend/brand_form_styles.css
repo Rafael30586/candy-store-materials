@@ -2,6 +2,10 @@
     --form-border-color: #FFFFC2;
 }
 
+h1{
+    text-align: center;
+}
+
 .container{
     max-width: 400px;
     margin-top: 50px;

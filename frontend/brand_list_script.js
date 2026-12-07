@@ -2,6 +2,10 @@ import { FULL_APP_URL } from './variables.js';
 const bodyTable = document.getElementById('body-table');
 const mainContainer = document.getElementById('main-container');
 const filterButton = document.getElementById('button-addon1');
+const addBrandButton = document.getElementById('add-brand-button');
+addBrandButton?.addEventListener('click', () => {
+    window.location.href = '/brand_form.html';
+});
 async function editBrand(brandId, brandName) {
     await fetch(`${FULL_APP_URL}/NewBrandServlet?brand-id=${brandId}&new-name=${brandName}`, {
         method: 'PUT'
