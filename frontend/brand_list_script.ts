@@ -115,8 +115,8 @@ function removeBrandsExceptOne(brandId: number){
 }
 
 async function getBrands(): Promise<Brand[]>{
-    const response = await fetch(`${FULL_APP_URL}/ShowBrandsServlet`)
-    
+    const response = await fetch(`${FULL_APP_URL}/ShowBrandsServlet?standing=true`)
+
         if(!response.ok){
             throw new Error(`HTTP error: ${response.status}`)
         }

@@ -74,7 +74,7 @@ function removeBrandsExceptOne(brandId) {
     }
 }
 async function getBrands() {
-    const response = await fetch(`${FULL_APP_URL}/ShowBrandsServlet`);
+    const response = await fetch(`${FULL_APP_URL}/ShowBrandsServlet?standing=true`);
     if (!response.ok) {
         throw new Error(`HTTP error: ${response.status}`);
     }
@@ -136,7 +136,6 @@ async function insertBrands() {
                 container.remove();
                 insertBrands();
             });
-            // Convertir a este botón en escuchador de eventos
             const cancelButton = document.createElement('button');
             cancelButton.setAttribute('class', 'btn btn-secondary');
             buttonContainer.appendChild(cancelButton);
