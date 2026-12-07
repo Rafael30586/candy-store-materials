@@ -7,6 +7,7 @@ interface Brand{
 
 const bodyTable = document.getElementById('body-table')
 const mainContainer = document.getElementById('main-container')
+const filterButton = document.getElementById('button-addon1')
 
 async function editBrand(brandId:number, brandName: string){
 
@@ -66,7 +67,7 @@ function insertEditBrandForm(brandId: number, brandName: string){
         
         editBrandForm.remove()
 
-        await insertBrands()
+        await insertBrands(undefined)
     })
 
     editBrandForm.addEventListener('submit',async (e)=>{
@@ -80,7 +81,7 @@ function insertEditBrandForm(brandId: number, brandName: string){
 
         await editBrand(brandId,`${newBrandName.newname}`)
 
-        await insertBrands()
+        await insertBrands(undefined)
     })
 
 }
@@ -114,27 +115,43 @@ function removeBrandsExceptOne(brandId: number){
     }
 }
 
-async function getBrands(): Promise<Brand[]>{
-    const response = await fetch(`${FULL_APP_URL}/ShowBrandsServlet?standing=true`)
+async function getBrands(filterCharacters: string | undefined): Promise<Brand[] | undefined>{
+    
+    let response
+    let brands: Brand[]
 
+    if(!filterCharacters){
+        response = await fetch(`${FULL_APP_URL}/ShowBrandsServlet?standing=true`)
+    }
+
+    if(filterCharacters){
+        response = await fetch(`${FULL_APP_URL}/ShowBrandsServlet?standing=true&name-fragment=${filterCharacters}`)
+    }
+    
+
+    if(response){
         if(!response.ok){
             throw new Error(`HTTP error: ${response.status}`)
         }
-    
-        const brands: Brand[] = await response.json()
-    
+        brands = await response.json()
+
         return brands
+    }   
 }
 
-async function insertBrands(){
+async function insertBrands(filterCharacters: string | undefined){
     bodyTable?.querySelector('tr')?.remove()
 
-    const brands = await getBrands()
+    const brands = await getBrands(filterCharacters)
     
     let row: HTMLTableRowElement 
     let headerCell: HTMLTableCellElement
     let dataCell: HTMLTableCellElement
     let tableButton: HTMLButtonElement
+
+    if(!brands){
+        return
+    }
 
     for(let brand of brands){
         row = document.createElement('tr')
@@ -194,7 +211,7 @@ async function insertBrands(){
 
                 container.remove()
 
-                insertBrands()
+                insertBrands(undefined)
             })
 
             const cancelButton = document.createElement('button')
@@ -204,7 +221,7 @@ async function insertBrands(){
             cancelButton.addEventListener('click',()=>{
                 bodyTable?.querySelector('tr')
                 container.remove()
-                insertBrands()
+                insertBrands(undefined)
             })
         })
         row.appendChild(dataCell)
@@ -216,4 +233,20 @@ async function insertBrands(){
 
 }
 
-insertBrands()
+filterButton?.addEventListener('click',()=>{
+    const filterInput = document.getElementById('filter-input') as HTMLInputElement
+
+    const oldRows = bodyTable?.querySelectorAll('tr')
+
+    if(oldRows){
+        for(let oldRow of oldRows){
+            oldRow.remove()
+
+        }
+    }
+
+    insertBrands(filterInput.value)
+    
+})
+
+insertBrands(undefined)

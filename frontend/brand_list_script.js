@@ -1,6 +1,7 @@
 import { FULL_APP_URL } from './variables.js';
 const bodyTable = document.getElementById('body-table');
 const mainContainer = document.getElementById('main-container');
+const filterButton = document.getElementById('button-addon1');
 async function editBrand(brandId, brandName) {
     await fetch(`${FULL_APP_URL}/NewBrandServlet?brand-id=${brandId}&new-name=${brandName}`, {
         method: 'PUT'
@@ -42,7 +43,7 @@ function insertEditBrandForm(brandId, brandName) {
     buttonContainer.appendChild(cancelButton);
     cancelButton.addEventListener('click', async () => {
         editBrandForm.remove();
-        await insertBrands();
+        await insertBrands(undefined);
     });
     editBrandForm.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -50,7 +51,7 @@ function insertEditBrandForm(brandId, brandName) {
         const newBrandName = Object.fromEntries(formData.entries());
         console.log(newBrandName);
         await editBrand(brandId, `${newBrandName.newname}`);
-        await insertBrands();
+        await insertBrands(undefined);
     });
 }
 function removeBrandsExceptOne(brandId) {
@@ -73,21 +74,33 @@ function removeBrandsExceptOne(brandId) {
         }
     }
 }
-async function getBrands() {
-    const response = await fetch(`${FULL_APP_URL}/ShowBrandsServlet?standing=true`);
-    if (!response.ok) {
-        throw new Error(`HTTP error: ${response.status}`);
+async function getBrands(filterCharacters) {
+    let response;
+    let brands;
+    if (!filterCharacters) {
+        response = await fetch(`${FULL_APP_URL}/ShowBrandsServlet?standing=true`);
     }
-    const brands = await response.json();
-    return brands;
+    if (filterCharacters) {
+        response = await fetch(`${FULL_APP_URL}/ShowBrandsServlet?standing=true&name-fragment=${filterCharacters}`);
+    }
+    if (response) {
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+        }
+        brands = await response.json();
+        return brands;
+    }
 }
-async function insertBrands() {
+async function insertBrands(filterCharacters) {
     bodyTable?.querySelector('tr')?.remove();
-    const brands = await getBrands();
+    const brands = await getBrands(filterCharacters);
     let row;
     let headerCell;
     let dataCell;
     let tableButton;
+    if (!brands) {
+        return;
+    }
     for (let brand of brands) {
         row = document.createElement('tr');
         row.setAttribute('class', 'body-row');
@@ -134,7 +147,7 @@ async function insertBrands() {
                     method: 'DELETE'
                 });
                 container.remove();
-                insertBrands();
+                insertBrands(undefined);
             });
             const cancelButton = document.createElement('button');
             cancelButton.setAttribute('class', 'btn btn-secondary');
@@ -143,11 +156,21 @@ async function insertBrands() {
             cancelButton.addEventListener('click', () => {
                 bodyTable?.querySelector('tr');
                 container.remove();
-                insertBrands();
+                insertBrands(undefined);
             });
         });
         row.appendChild(dataCell);
         bodyTable?.appendChild(row);
     }
 }
-insertBrands();
+filterButton?.addEventListener('click', () => {
+    const filterInput = document.getElementById('filter-input');
+    const oldRows = bodyTable?.querySelectorAll('tr');
+    if (oldRows) {
+        for (let oldRow of oldRows) {
+            oldRow.remove();
+        }
+    }
+    insertBrands(filterInput.value);
+});
+insertBrands(undefined);
