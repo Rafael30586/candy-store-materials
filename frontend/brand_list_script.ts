@@ -197,7 +197,6 @@ async function insertBrands(){
                 insertBrands()
             })
 
-            // Convertir a este botón en escuchador de eventos
             const cancelButton = document.createElement('button')
             cancelButton.setAttribute('class','btn btn-secondary')
             buttonContainer.appendChild(cancelButton)
