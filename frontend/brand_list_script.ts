@@ -180,7 +180,7 @@ async function insertBrands(){
             buttonContainer.setAttribute('class','button-container')
             container.appendChild(buttonContainer)
 
-            // Convertir a este votón en escuchador de eventos
+            
             const yesButton = document.createElement('button')
             yesButton.setAttribute('class','btn btn-success')
             buttonContainer.appendChild(yesButton)
@@ -192,17 +192,21 @@ async function insertBrands(){
                     }
                 )
 
-                // bodyTable?.querySelector('tr')?.remove()
                 container.remove()
 
                 insertBrands()
             })
 
-            // Convertir a este votón en escuchador de eventos
+            // Convertir a este botón en escuchador de eventos
             const cancelButton = document.createElement('button')
             cancelButton.setAttribute('class','btn btn-secondary')
             buttonContainer.appendChild(cancelButton)
             cancelButton.textContent = 'Cancel'
+            cancelButton.addEventListener('click',()=>{
+                bodyTable?.querySelector('tr')
+                container.remove()
+                insertBrands()
+            })
         })
         row.appendChild(dataCell)
 
@@ -212,7 +216,5 @@ async function insertBrands(){
 
 
 }
-
-
 
 insertBrands()

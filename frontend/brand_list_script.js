@@ -125,7 +125,6 @@ async function insertBrands() {
             const buttonContainer = document.createElement('div');
             buttonContainer.setAttribute('class', 'button-container');
             container.appendChild(buttonContainer);
-            // Convertir a este votón en escuchador de eventos
             const yesButton = document.createElement('button');
             yesButton.setAttribute('class', 'btn btn-success');
             buttonContainer.appendChild(yesButton);
@@ -134,15 +133,19 @@ async function insertBrands() {
                 await fetch(`${FULL_APP_URL}/NewBrandServlet?brand-id=${brand.id}&definitive=0`, {
                     method: 'DELETE'
                 });
-                // bodyTable?.querySelector('tr')?.remove()
                 container.remove();
                 insertBrands();
             });
-            // Convertir a este votón en escuchador de eventos
+            // Convertir a este botón en escuchador de eventos
             const cancelButton = document.createElement('button');
             cancelButton.setAttribute('class', 'btn btn-secondary');
             buttonContainer.appendChild(cancelButton);
             cancelButton.textContent = 'Cancel';
+            cancelButton.addEventListener('click', () => {
+                bodyTable?.querySelector('tr');
+                container.remove();
+                insertBrands();
+            });
         });
         row.appendChild(dataCell);
         bodyTable?.appendChild(row);
