@@ -61,11 +61,20 @@ function recoverBrand(brandId: number, brandName: string){
     recoverBrandContainer.appendChild(buttonContainer)
 
     // Hay que modificarle el nombre a este botón y hacerlo escuchador de eventos
-    const submitButton = document.createElement('button')
-    submitButton.setAttribute('class','btn btn-success')
-    submitButton.setAttribute('type','submit')
-    submitButton.textContent = 'Recover'
-    buttonContainer.appendChild(submitButton)
+    const recoverBrandButton = document.createElement('button')
+    recoverBrandButton.setAttribute('class','btn btn-success')
+    recoverBrandButton.setAttribute('type','submit')
+    recoverBrandButton.textContent = 'Recover'
+    buttonContainer.appendChild(recoverBrandButton)
+    recoverBrandButton.addEventListener('click',async()=>{
+        await fetch(`${FULL_APP_URL}/NewBrandServlet?recover-brand=true&brand-id=${brandId}`,
+            {
+                method: "PUT"
+            }
+        )
+        recoverBrandContainer.remove()
+        insertBrands()
+    })
 
     const cancelButton = document.createElement('button')
     cancelButton.setAttribute('class','btn btn-secondary')
