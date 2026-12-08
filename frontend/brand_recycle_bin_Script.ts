@@ -27,41 +27,44 @@ async function editBrand(brandId:number, brandName: string){
 }
 
 
-function insertEditBrandForm(brandId: number, brandName: string){
+function recoverBrand(brandId: number, brandName: string){
 
-    const editBrandForm = document.createElement('form')
-    editBrandForm.setAttribute('class','new-brand-form')
-    editBrandForm.setAttribute('id','edit-brand-form')
-    mainContainer?.appendChild(editBrandForm)
+    const recoverBrandContainer = document.createElement('div')
+    // const recoverBrandForm = document.createElement('form')
+    recoverBrandContainer.setAttribute('class','recover-brand-options')
+    // recoverBrandForm.setAttribute('id','edit-brand-form')
+    mainContainer?.appendChild(recoverBrandContainer)
 
     let div = document.createElement('div')
     div.setAttribute('class','mb-3')
-    editBrandForm.appendChild(div)
+    recoverBrandContainer.appendChild(div)
 
     const newNameLabel = document.createElement('label')
     newNameLabel.setAttribute('class','form-label')
-    newNameLabel.textContent = 'New brand name'
+    newNameLabel.textContent = `Do you want to recover the brand ${brandName}?`
     div.appendChild(newNameLabel)
 
+    /*
     const newNameInput = document.createElement('input')
     newNameInput.setAttribute('class','form-control new-name-input')
     newNameInput.setAttribute('name','newname')
     newNameInput.value = brandName
-    div.appendChild(newNameInput)
-
+    div.appendChild(newNameInput)*/
+/*
     const formTextDiv = document.createElement('div')
     formTextDiv.setAttribute('class','form-text')
     formTextDiv.textContent = 'Choose the new name for the brand'
-    div.appendChild(formTextDiv)
+    div.appendChild(formTextDiv)*/
 
     const buttonContainer = document.createElement('div')
     buttonContainer.setAttribute('class','button-container')
-    editBrandForm.appendChild(buttonContainer)
+    recoverBrandContainer.appendChild(buttonContainer)
 
+    // Hay que modificarle el nombre a este botón y hacerlo escuchador de eventos
     const submitButton = document.createElement('button')
     submitButton.setAttribute('class','btn btn-success')
     submitButton.setAttribute('type','submit')
-    submitButton.textContent = 'Edit'
+    submitButton.textContent = 'Recover'
     buttonContainer.appendChild(submitButton)
 
     const cancelButton = document.createElement('button')
@@ -70,14 +73,14 @@ function insertEditBrandForm(brandId: number, brandName: string){
     buttonContainer.appendChild(cancelButton)
     cancelButton.addEventListener('click', async()=>{
         
-        editBrandForm.remove()
+        recoverBrandContainer.remove()
 
         await insertBrands()
     })
-
-    editBrandForm.addEventListener('submit',async (e)=>{
+/*
+    recoverBrandForm.addEventListener('submit',async (e)=>{
         e.preventDefault()
-
+        /*
         const formData = new FormData(editBrandForm)
 
         const newBrandName = Object.fromEntries(formData.entries())
@@ -87,7 +90,7 @@ function insertEditBrandForm(brandId: number, brandName: string){
         await editBrand(brandId,`${newBrandName.newname}`)
 
         await insertBrands()
-    })
+    })*/
 
 }
 
@@ -173,7 +176,7 @@ async function insertBrands(){
         dataCell.appendChild(tableButton)
         tableButton.addEventListener('click', ()=>{
             removeBrandsExceptOne(brand.id)
-            insertEditBrandForm(brand.id,brand.name)
+            recoverBrand(brand.id,brand.name)
         })
         tableButton = document.createElement('button')
         tableButton.setAttribute('class','table-button delete-button')

@@ -44,18 +44,18 @@ h1{
     background-image: url('images/file-excel.svg');
     background-color: #F7674F;
 }
-
+/*
 .new-brand-form{
     background-color: var(--form-background-color);
     padding: 10px;
     border-radius: 5px;
-}
+}*/
 
 .new-name-input{
     background-color: var(--form-background-color);
 }
 
-.delete-brand-options{
+.recover-brand-options{
     background-color: var(--form-background-color);
     padding: 10px;
     border-radius: 5px;
