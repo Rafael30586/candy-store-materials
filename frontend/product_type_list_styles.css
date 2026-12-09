@@ -1,0 +1,61 @@
+:root{/*Corregir este archivo*/
+    --form-background-color:#FFFFC2;
+}
+
+h1{
+    text-align: center;
+}
+
+.container{
+    max-width: 500px;
+}
+
+.d-grid{
+    margin-top: 10px;
+}
+
+.input-group{
+    margin-top: 10px;
+}
+
+.table-button{
+    height: 20px;
+    width: 20px;
+    background-repeat: no-repeat;
+    margin: 5px;
+    border: none;
+    border-radius: 3px;
+    background-position: center center;
+}
+
+.edit-button{
+    background-image: url('images/box-arrow-in-down-left.svg');
+    background-color: #0FB837;
+}
+
+.delete-button{
+    background-image: url('images/file-excel.svg');
+    background-color: #F7674F;
+}
+
+.new-brand-form{
+    background-color: var(--form-background-color);
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.new-name-input{
+    background-color: var(--form-background-color);
+}
+
+.delete-brand-options{
+    background-color: var(--form-background-color);
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.button-container{
+    width: 100%;
+    display: flex;
+    gap: 10px;
+}
