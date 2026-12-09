@@ -3,8 +3,12 @@ const bodyTable = document.getElementById('body-table');
 const mainContainer = document.getElementById('main-container');
 const filterButton = document.getElementById('button-addon1');
 const addBrandButton = document.getElementById('add-brand-button');
+const recycleBinButton = document.getElementById('recycle-bin-button');
 addBrandButton?.addEventListener('click', () => {
     window.location.href = '/brand_form.html';
+});
+recycleBinButton?.addEventListener('click', () => {
+    window.location.href = '/brand_recycle_bin.html';
 });
 async function editBrand(brandId, brandName) {
     await fetch(`${FULL_APP_URL}/NewBrandServlet?brand-id=${brandId}&new-name=${brandName}`, {

@@ -14,6 +14,8 @@ backToListButton?.addEventListener('click',()=>{
     window.location.href = '/brand_list.html'
 })
 
+
+
 async function editBrand(brandId:number, brandName: string){
 
     await fetch(`${FULL_APP_URL}/NewBrandServlet?brand-id=${brandId}&new-name=${brandName}`,
