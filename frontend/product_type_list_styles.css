@@ -38,7 +38,7 @@ h1{
     background-color: #F7674F;
 }
 
-.new-brand-form{
+.new-type-form{
     background-color: var(--form-background-color);
     padding: 10px;
     border-radius: 5px;
@@ -48,7 +48,7 @@ h1{
     background-color: var(--form-background-color);
 }
 
-.delete-brand-options{
+.delete-type-options{
     background-color: var(--form-background-color);
     padding: 10px;
     border-radius: 5px;

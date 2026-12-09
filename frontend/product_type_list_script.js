@@ -2,44 +2,44 @@ import { FULL_APP_URL } from './variables.js'; /*Corregir este archivo */
 const bodyTable = document.getElementById('body-table');
 const mainContainer = document.getElementById('main-container');
 const filterButton = document.getElementById('button-addon1');
-const addBrandButton = document.getElementById('add-brand-button');
+const addTypeButton = document.getElementById('add-type-button');
 const recycleBinButton = document.getElementById('recycle-bin-button');
-addBrandButton?.addEventListener('click', () => {
-    window.location.href = '/brand_form.html';
+addTypeButton?.addEventListener('click', () => {
+    window.location.href = '/product_type_form.html';
 });
 recycleBinButton?.addEventListener('click', () => {
-    window.location.href = '/brand_recycle_bin.html';
+    window.location.href = '/product_type_recycle_bin.html';
 });
-async function editBrand(brandId, brandName) {
-    await fetch(`${FULL_APP_URL}/NewBrandServlet?brand-id=${brandId}&new-name=${brandName}`, {
+async function editProductType(typeId, brandName) {
+    await fetch(`${FULL_APP_URL}/NewTypeServlet?brand-id=${typeId}&new-name=${brandName}`, {
         method: 'PUT'
     });
-    document.getElementById('edit-brand-form')?.remove();
+    document.getElementById('edit-type-form')?.remove();
 }
-function insertEditBrandForm(brandId, brandName) {
-    const editBrandForm = document.createElement('form');
-    editBrandForm.setAttribute('class', 'new-brand-form');
-    editBrandForm.setAttribute('id', 'edit-brand-form');
-    mainContainer?.appendChild(editBrandForm);
+function insertEditTypeForm(typeId, typeName) {
+    const editTypeForm = document.createElement('form');
+    editTypeForm.setAttribute('class', 'new-type-form');
+    editTypeForm.setAttribute('id', 'edit-brand-form');
+    mainContainer?.appendChild(editTypeForm);
     let div = document.createElement('div');
     div.setAttribute('class', 'mb-3');
-    editBrandForm.appendChild(div);
+    editTypeForm.appendChild(div);
     const newNameLabel = document.createElement('label');
     newNameLabel.setAttribute('class', 'form-label');
-    newNameLabel.textContent = 'New brand name';
+    newNameLabel.textContent = 'New type name';
     div.appendChild(newNameLabel);
     const newNameInput = document.createElement('input');
     newNameInput.setAttribute('class', 'form-control new-name-input');
     newNameInput.setAttribute('name', 'newname');
-    newNameInput.value = brandName;
+    newNameInput.value = typeName;
     div.appendChild(newNameInput);
     const formTextDiv = document.createElement('div');
     formTextDiv.setAttribute('class', 'form-text');
-    formTextDiv.textContent = 'Choose the new name for the brand';
+    formTextDiv.textContent = 'Choose the new name for the type';
     div.appendChild(formTextDiv);
     const buttonContainer = document.createElement('div');
     buttonContainer.setAttribute('class', 'button-container');
-    editBrandForm.appendChild(buttonContainer);
+    editTypeForm.appendChild(buttonContainer);
     const submitButton = document.createElement('button');
     submitButton.setAttribute('class', 'btn btn-success');
     submitButton.setAttribute('type', 'submit');
@@ -50,27 +50,28 @@ function insertEditBrandForm(brandId, brandName) {
     cancelButton.textContent = 'Cancel';
     buttonContainer.appendChild(cancelButton);
     cancelButton.addEventListener('click', async () => {
-        editBrandForm.remove();
-        await insertBrands(undefined);
+        // Revisar este evento
+        editTypeForm.remove();
+        await insertProductTypes(undefined);
     });
-    editBrandForm.addEventListener('submit', async (e) => {
+    editTypeForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const formData = new FormData(editBrandForm);
-        const newBrandName = Object.fromEntries(formData.entries());
-        console.log(newBrandName);
-        await editBrand(brandId, `${newBrandName.newname}`);
-        await insertBrands(undefined);
+        const formData = new FormData(editTypeForm);
+        const newTypeName = Object.fromEntries(formData.entries());
+        console.log(newTypeName);
+        await editProductType(typeId, `${newTypeName.newname}`);
+        await insertProductTypes(undefined);
     });
 }
-function removeBrandsExceptOne(brandId) {
+function removeTypesExceptOne(typeId) {
     const allRows = bodyTable?.querySelectorAll('tr');
-    let brandIdCell;
+    let typeIdCell;
     let buttonCell;
     let buttons;
     if (allRows != undefined) {
         for (let row of allRows) {
-            brandIdCell = row.querySelector('th');
-            if (brandIdCell.textContent === `${brandId}`) { // Desabilitar botones para editar y borrar
+            typeIdCell = row.querySelector('th');
+            if (typeIdCell.textContent === `${typeId}`) { // Desabilitar botones para editar y borrar
                 buttonCell = row.querySelector('.button-cell');
                 buttons = buttonCell.querySelectorAll('button');
                 for (let button of buttons) {
@@ -82,11 +83,11 @@ function removeBrandsExceptOne(brandId) {
         }
     }
 }
-async function getBrands(filterCharacters) {
+async function getProductTypes(filterCharacters) {
     let response;
-    let brands;
+    let productTypes;
     if (!filterCharacters) {
-        response = await fetch(`${FULL_APP_URL}/ShowBrandsServlet?standing=true`);
+        response = await fetch(`${FULL_APP_URL}/ShowProductTypesServlet?standing=true`);
     }
     if (filterCharacters) {
         response = await fetch(`${FULL_APP_URL}/ShowBrandsServlet?standing=true&name-fragment=${filterCharacters}`);
@@ -95,31 +96,31 @@ async function getBrands(filterCharacters) {
         if (!response.ok) {
             throw new Error(`HTTP error: ${response.status}`);
         }
-        brands = await response.json();
-        return brands;
+        productTypes = await response.json();
+        return productTypes;
     }
 }
-async function insertBrands(filterCharacters) {
+async function insertProductTypes(filterCharacters) {
     bodyTable?.querySelector('tr')?.remove();
-    const brands = await getBrands(filterCharacters);
+    const productTypes = await getProductTypes(filterCharacters);
     let row;
     let headerCell;
     let dataCell;
     let tableButton;
-    if (!brands) {
+    if (!productTypes) {
         return;
     }
-    for (let brand of brands) {
+    for (let productType of productTypes) {
         row = document.createElement('tr');
         row.setAttribute('class', 'body-row');
         headerCell = document.createElement('th');
         headerCell.setAttribute('scope', 'row');
-        headerCell.setAttribute('class', 'brand-id');
-        headerCell.textContent = `${brand.id}`;
+        headerCell.setAttribute('class', 'product-type-id');
+        headerCell.textContent = `${productType.id}`;
         row.appendChild(headerCell);
         dataCell = document.createElement('td');
-        dataCell.setAttribute('class', 'brand-name');
-        dataCell.textContent = brand.name;
+        dataCell.setAttribute('class', 'product-type-name');
+        dataCell.textContent = productType.name;
         row.appendChild(dataCell);
         dataCell = document.createElement('td');
         dataCell.setAttribute('class', 'button-cell');
@@ -128,21 +129,22 @@ async function insertBrands(filterCharacters) {
         tableButton.setAttribute('title', 'Edit');
         dataCell.appendChild(tableButton);
         tableButton.addEventListener('click', () => {
-            removeBrandsExceptOne(brand.id);
-            insertEditBrandForm(brand.id, brand.name);
+            removeTypesExceptOne(productType.id);
+            insertEditTypeForm(productType.id, productType.name);
         });
         tableButton = document.createElement('button');
         tableButton.setAttribute('class', 'table-button delete-button');
         tableButton.setAttribute('title', 'Delete');
         dataCell.appendChild(tableButton);
         tableButton.addEventListener('click', () => {
-            removeBrandsExceptOne(brand.id);
+            // Revisar este evento
+            removeTypesExceptOne(productType.id);
             const container = document.createElement('div');
             container.setAttribute('class', 'container delete-brand-options');
             mainContainer?.appendChild(container);
             const h6 = document.createElement('h6');
             container.appendChild(h6);
-            h6.textContent = `Do you want to send ${brand.name} to the recycle bin?`;
+            h6.textContent = `Do you want to send ${productType.name} to the recycle bin?`;
             const buttonContainer = document.createElement('div');
             buttonContainer.setAttribute('class', 'button-container');
             container.appendChild(buttonContainer);
@@ -151,11 +153,11 @@ async function insertBrands(filterCharacters) {
             buttonContainer.appendChild(yesButton);
             yesButton.textContent = 'Yes';
             yesButton.addEventListener('click', async () => {
-                await fetch(`${FULL_APP_URL}/NewBrandServlet?brand-id=${brand.id}&definitive=0`, {
+                await fetch(`${FULL_APP_URL}/NewTypesServlet?type-id=${productType.id}&definitive=0`, {
                     method: 'DELETE'
                 });
                 container.remove();
-                insertBrands(undefined);
+                insertProductTypes(undefined);
             });
             const cancelButton = document.createElement('button');
             cancelButton.setAttribute('class', 'btn btn-secondary');
@@ -164,7 +166,7 @@ async function insertBrands(filterCharacters) {
             cancelButton.addEventListener('click', () => {
                 bodyTable?.querySelector('tr');
                 container.remove();
-                insertBrands(undefined);
+                insertProductTypes(undefined);
             });
         });
         row.appendChild(dataCell);
@@ -179,6 +181,6 @@ filterButton?.addEventListener('click', () => {
             oldRow.remove();
         }
     }
-    insertBrands(filterInput.value);
+    insertProductTypes(filterInput.value);
 });
-insertBrands(undefined);
+insertProductTypes(undefined);

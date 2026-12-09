@@ -1,4 +1,4 @@
-import {FULL_APP_URL} from './variables.js'
+import {FULL_APP_URL} from './variables.js' // Corregir este archivo
 
 interface Brand{
     id: number,

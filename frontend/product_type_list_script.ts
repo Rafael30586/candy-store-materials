@@ -1,6 +1,6 @@
 import {FULL_APP_URL} from './variables.js' /*Corregir este archivo */
 
-interface Brand{
+interface ProductType{
     id: number,
     name: string
 }
@@ -8,60 +8,60 @@ interface Brand{
 const bodyTable = document.getElementById('body-table')
 const mainContainer = document.getElementById('main-container')
 const filterButton = document.getElementById('button-addon1')
-const addBrandButton = document.getElementById('add-brand-button')
+const addTypeButton = document.getElementById('add-type-button')
 const recycleBinButton = document.getElementById('recycle-bin-button')
 
-addBrandButton?.addEventListener('click',()=>{
-    window.location.href = '/brand_form.html'
+addTypeButton?.addEventListener('click',()=>{
+    window.location.href = '/product_type_form.html'
 })
 
 recycleBinButton?.addEventListener('click',()=>{
-    window.location.href = '/brand_recycle_bin.html'
+    window.location.href = '/product_type_recycle_bin.html'
 })
 
-async function editBrand(brandId:number, brandName: string){
+async function editProductType(typeId:number, brandName: string){
 
-    await fetch(`${FULL_APP_URL}/NewBrandServlet?brand-id=${brandId}&new-name=${brandName}`,
+    await fetch(`${FULL_APP_URL}/NewTypeServlet?brand-id=${typeId}&new-name=${brandName}`,
         {
             method: 'PUT'
         }
     )
 
-    document.getElementById('edit-brand-form')?.remove()
+    document.getElementById('edit-type-form')?.remove()
 
 }
 
 
-function insertEditBrandForm(brandId: number, brandName: string){
+function insertEditTypeForm(typeId: number, typeName: string){
 
-    const editBrandForm = document.createElement('form')
-    editBrandForm.setAttribute('class','new-brand-form')
-    editBrandForm.setAttribute('id','edit-brand-form')
-    mainContainer?.appendChild(editBrandForm)
+    const editTypeForm = document.createElement('form')
+    editTypeForm.setAttribute('class','new-type-form')
+    editTypeForm.setAttribute('id','edit-brand-form')
+    mainContainer?.appendChild(editTypeForm)
 
     let div = document.createElement('div')
     div.setAttribute('class','mb-3')
-    editBrandForm.appendChild(div)
+    editTypeForm.appendChild(div)
 
     const newNameLabel = document.createElement('label')
     newNameLabel.setAttribute('class','form-label')
-    newNameLabel.textContent = 'New brand name'
+    newNameLabel.textContent = 'New type name'
     div.appendChild(newNameLabel)
 
     const newNameInput = document.createElement('input')
     newNameInput.setAttribute('class','form-control new-name-input')
     newNameInput.setAttribute('name','newname')
-    newNameInput.value = brandName
+    newNameInput.value = typeName
     div.appendChild(newNameInput)
 
     const formTextDiv = document.createElement('div')
     formTextDiv.setAttribute('class','form-text')
-    formTextDiv.textContent = 'Choose the new name for the brand'
+    formTextDiv.textContent = 'Choose the new name for the type'
     div.appendChild(formTextDiv)
 
     const buttonContainer = document.createElement('div')
     buttonContainer.setAttribute('class','button-container')
-    editBrandForm.appendChild(buttonContainer)
+    editTypeForm.appendChild(buttonContainer)
 
     const submitButton = document.createElement('button')
     submitButton.setAttribute('class','btn btn-success')
@@ -74,24 +74,24 @@ function insertEditBrandForm(brandId: number, brandName: string){
     cancelButton.textContent = 'Cancel'
     buttonContainer.appendChild(cancelButton)
     cancelButton.addEventListener('click', async()=>{
-        
-        editBrandForm.remove()
+        // Revisar este evento
+        editTypeForm.remove()
 
-        await insertBrands(undefined)
+        await insertProductTypes(undefined)
     })
 
-    editBrandForm.addEventListener('submit',async (e)=>{
+    editTypeForm.addEventListener('submit',async (e)=>{
         e.preventDefault()
 
-        const formData = new FormData(editBrandForm)
+        const formData = new FormData(editTypeForm)
 
-        const newBrandName = Object.fromEntries(formData.entries())
+        const newTypeName = Object.fromEntries(formData.entries())
 
-        console.log(newBrandName)
+        console.log(newTypeName)
 
-        await editBrand(brandId,`${newBrandName.newname}`)
+        await editProductType(typeId,`${newTypeName.newname}`)
 
-        await insertBrands(undefined)
+        await insertProductTypes(undefined)
     })
 
 }
@@ -99,16 +99,16 @@ function insertEditBrandForm(brandId: number, brandName: string){
 
 
  
-function removeBrandsExceptOne(brandId: number){
+function removeTypesExceptOne(typeId: number){
     const allRows = bodyTable?.querySelectorAll('tr')
-    let brandIdCell: HTMLTableCellElement
+    let typeIdCell: HTMLTableCellElement
     let buttonCell: HTMLTableCellElement
     let buttons: NodeListOf<HTMLButtonElement>
      
     if(allRows != undefined){
         for(let row of allRows){
-            brandIdCell = row.querySelector('th') as HTMLTableCellElement
-            if(brandIdCell.textContent === `${brandId}`){ // Desabilitar botones para editar y borrar
+            typeIdCell = row.querySelector('th') as HTMLTableCellElement
+            if(typeIdCell.textContent === `${typeId}`){ // Desabilitar botones para editar y borrar
                 buttonCell = row.querySelector('.button-cell') as HTMLTableCellElement
                 
                 buttons = buttonCell.querySelectorAll('button')
@@ -125,13 +125,13 @@ function removeBrandsExceptOne(brandId: number){
     }
 }
 
-async function getBrands(filterCharacters: string | undefined): Promise<Brand[] | undefined>{
+async function getProductTypes(filterCharacters: string | undefined): Promise<ProductType[] | undefined>{
     
     let response
-    let brands: Brand[]
+    let productTypes: ProductType[]
 
     if(!filterCharacters){
-        response = await fetch(`${FULL_APP_URL}/ShowBrandsServlet?standing=true`)
+        response = await fetch(`${FULL_APP_URL}/ShowProductTypesServlet?standing=true`)
     }
 
     if(filterCharacters){
@@ -143,38 +143,38 @@ async function getBrands(filterCharacters: string | undefined): Promise<Brand[] 
         if(!response.ok){
             throw new Error(`HTTP error: ${response.status}`)
         }
-        brands = await response.json()
+        productTypes = await response.json()
 
-        return brands
+        return productTypes
     }   
 }
 
-async function insertBrands(filterCharacters: string | undefined){
+async function insertProductTypes(filterCharacters: string | undefined){
     bodyTable?.querySelector('tr')?.remove()
 
-    const brands = await getBrands(filterCharacters)
+    const productTypes = await getProductTypes(filterCharacters)
     
     let row: HTMLTableRowElement 
     let headerCell: HTMLTableCellElement
     let dataCell: HTMLTableCellElement
     let tableButton: HTMLButtonElement
 
-    if(!brands){
+    if(!productTypes){
         return
     }
 
-    for(let brand of brands){
+    for(let productType of productTypes){
         row = document.createElement('tr')
         row.setAttribute('class','body-row')
         headerCell = document.createElement('th')
         headerCell.setAttribute('scope','row')
-        headerCell.setAttribute('class','brand-id')
-        headerCell.textContent = `${brand.id}`
+        headerCell.setAttribute('class','product-type-id')
+        headerCell.textContent = `${productType.id}`
         row.appendChild(headerCell)
 
         dataCell = document.createElement('td')
-        dataCell.setAttribute('class','brand-name')
-        dataCell.textContent = brand.name
+        dataCell.setAttribute('class','product-type-name')
+        dataCell.textContent = productType.name
         row.appendChild(dataCell)
 
         dataCell = document.createElement('td')
@@ -184,16 +184,16 @@ async function insertBrands(filterCharacters: string | undefined){
         tableButton.setAttribute('title','Edit')
         dataCell.appendChild(tableButton)
         tableButton.addEventListener('click', ()=>{
-            removeBrandsExceptOne(brand.id)
-            insertEditBrandForm(brand.id,brand.name)
+            removeTypesExceptOne(productType.id)
+            insertEditTypeForm(productType.id,productType.name)
         })
         tableButton = document.createElement('button')
         tableButton.setAttribute('class','table-button delete-button')
         tableButton.setAttribute('title','Delete')
         dataCell.appendChild(tableButton)
         tableButton.addEventListener('click',()=>{
-            
-            removeBrandsExceptOne(brand.id)
+            // Revisar este evento
+            removeTypesExceptOne(productType.id)
             
             const container = document.createElement('div')
             container.setAttribute('class','container delete-brand-options')
@@ -201,7 +201,7 @@ async function insertBrands(filterCharacters: string | undefined){
 
             const h6 = document.createElement('h6')
             container.appendChild(h6)
-            h6.textContent = `Do you want to send ${brand.name} to the recycle bin?` 
+            h6.textContent = `Do you want to send ${productType.name} to the recycle bin?` 
 
             const buttonContainer = document.createElement('div')
             buttonContainer.setAttribute('class','button-container')
@@ -213,7 +213,7 @@ async function insertBrands(filterCharacters: string | undefined){
             buttonContainer.appendChild(yesButton)
             yesButton.textContent = 'Yes'
             yesButton.addEventListener('click',async()=>{
-                await fetch(`${FULL_APP_URL}/NewBrandServlet?brand-id=${brand.id}&definitive=0`,
+                await fetch(`${FULL_APP_URL}/NewTypesServlet?type-id=${productType.id}&definitive=0`,
                     {
                         method: 'DELETE'
                     }
@@ -221,7 +221,7 @@ async function insertBrands(filterCharacters: string | undefined){
 
                 container.remove()
 
-                insertBrands(undefined)
+                insertProductTypes(undefined)
             })
 
             const cancelButton = document.createElement('button')
@@ -231,7 +231,7 @@ async function insertBrands(filterCharacters: string | undefined){
             cancelButton.addEventListener('click',()=>{
                 bodyTable?.querySelector('tr')
                 container.remove()
-                insertBrands(undefined)
+                insertProductTypes(undefined)
             })
         })
         row.appendChild(dataCell)
@@ -255,8 +255,8 @@ filterButton?.addEventListener('click',()=>{
         }
     }
 
-    insertBrands(filterInput.value)
+    insertProductTypes(filterInput.value)
     
 })
 
-insertBrands(undefined)
+insertProductTypes(undefined)

@@ -1,4 +1,4 @@
-import { FULL_APP_URL } from './variables.js';
+import { FULL_APP_URL } from './variables.js'; // Corregir este archivo
 const bodyTable = document.getElementById('body-table');
 const mainContainer = document.getElementById('main-container');
 const filterButton = document.getElementById('button-addon1');
