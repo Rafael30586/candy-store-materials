@@ -213,7 +213,7 @@ async function insertBrands(){
             buttonContainer.appendChild(yesButton)
             yesButton.textContent = 'Yes'
             yesButton.addEventListener('click',async()=>{
-                await fetch(`${FULL_APP_URL}/NewBrandServlet?brand-id=${brand.id}&definitive=0`,
+                await fetch(`${FULL_APP_URL}/NewBrandServlet?brand-id=${brand.id}&definitive=1`,
                     {
                         method: 'DELETE'
                     }
