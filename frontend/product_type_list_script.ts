@@ -19,9 +19,9 @@ recycleBinButton?.addEventListener('click',()=>{
     window.location.href = '/product_type_recycle_bin.html'
 })
 
-async function editProductType(typeId:number, brandName: string){
+async function editProductType(typeId:number, typeName: string){
 
-    await fetch(`${FULL_APP_URL}/NewTypeServlet?brand-id=${typeId}&new-name=${brandName}`,
+    await fetch(`${FULL_APP_URL}/NewTypeServlet?product-type-id=${typeId}&new-name=${typeName}`,
         {
             method: 'PUT'
         }
@@ -36,7 +36,7 @@ function insertEditTypeForm(typeId: number, typeName: string){
 
     const editTypeForm = document.createElement('form')
     editTypeForm.setAttribute('class','new-type-form')
-    editTypeForm.setAttribute('id','edit-brand-form')
+    editTypeForm.setAttribute('id','edit-type-form')
     mainContainer?.appendChild(editTypeForm)
 
     let div = document.createElement('div')
@@ -196,7 +196,7 @@ async function insertProductTypes(filterCharacters: string | undefined){
             removeTypesExceptOne(productType.id)
             
             const container = document.createElement('div')
-            container.setAttribute('class','container delete-brand-options')
+            container.setAttribute('class','container delete-type-options')
             mainContainer?.appendChild(container)
 
             const h6 = document.createElement('h6')

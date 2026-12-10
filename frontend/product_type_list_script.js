@@ -10,8 +10,8 @@ addTypeButton?.addEventListener('click', () => {
 recycleBinButton?.addEventListener('click', () => {
     window.location.href = '/product_type_recycle_bin.html';
 });
-async function editProductType(typeId, brandName) {
-    await fetch(`${FULL_APP_URL}/NewTypeServlet?brand-id=${typeId}&new-name=${brandName}`, {
+async function editProductType(typeId, typeName) {
+    await fetch(`${FULL_APP_URL}/NewTypeServlet?product-type-id=${typeId}&new-name=${typeName}`, {
         method: 'PUT'
     });
     document.getElementById('edit-type-form')?.remove();
@@ -19,7 +19,7 @@ async function editProductType(typeId, brandName) {
 function insertEditTypeForm(typeId, typeName) {
     const editTypeForm = document.createElement('form');
     editTypeForm.setAttribute('class', 'new-type-form');
-    editTypeForm.setAttribute('id', 'edit-brand-form');
+    editTypeForm.setAttribute('id', 'edit-type-form');
     mainContainer?.appendChild(editTypeForm);
     let div = document.createElement('div');
     div.setAttribute('class', 'mb-3');
@@ -140,7 +140,7 @@ async function insertProductTypes(filterCharacters) {
             // Revisar este evento
             removeTypesExceptOne(productType.id);
             const container = document.createElement('div');
-            container.setAttribute('class', 'container delete-brand-options');
+            container.setAttribute('class', 'container delete-type-options');
             mainContainer?.appendChild(container);
             const h6 = document.createElement('h6');
             container.appendChild(h6);
