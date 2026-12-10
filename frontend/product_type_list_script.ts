@@ -213,7 +213,8 @@ async function insertProductTypes(filterCharacters: string | undefined){
             buttonContainer.appendChild(yesButton)
             yesButton.textContent = 'Yes'
             yesButton.addEventListener('click',async()=>{
-                await fetch(`${FULL_APP_URL}/NewTypesServlet?type-id=${productType.id}&definitive=0`,
+                // PArece haber un error con este fetch
+                await fetch(`${FULL_APP_URL}/NewTypeServlet?type-id=${productType.id}&definitive=0`,
                     {
                         method: 'DELETE'
                     }
