@@ -1,1 +1,0 @@
-* Recordar que, en las páginas de lista de marcas y tipos de producto, no deben aparecer todos de una sola vez, sino que debe presionarse un botón para que aparezcan todas o de manera filtrada gracias al input que está al lado del botón. Podría hacer lo mismo cuando haga la lista de productos

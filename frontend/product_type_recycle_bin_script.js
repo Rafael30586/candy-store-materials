@@ -4,86 +4,60 @@ const mainContainer = document.getElementById('main-container');
 const filterButton = document.getElementById('button-addon1');
 const backToListButton = document.getElementById('back-to-list-button');
 backToListButton?.addEventListener('click', () => {
-    window.location.href = '/brand_list.html';
+    window.location.href = '/product_type_list.html';
 });
-async function editBrand(brandId, brandName) {
-    await fetch(`${FULL_APP_URL}/NewBrandServlet?brand-id=${brandId}&new-name=${brandName}`, {
+async function editProductType(typeId, typeName) {
+    await fetch(`${FULL_APP_URL}/NewTypeServlet?brand-id=${typeId}&new-name=${typeName}`, {
         method: 'PUT'
     });
-    document.getElementById('edit-brand-form')?.remove();
+    document.getElementById('edit-type-form')?.remove();
 }
-function recoverBrand(brandId, brandName) {
-    const recoverBrandContainer = document.createElement('div');
+function recoverProductType(typeId, typeName) {
+    const recoverTypeContainer = document.createElement('div');
     // const recoverBrandForm = document.createElement('form')
-    recoverBrandContainer.setAttribute('class', 'recover-brand-options');
+    recoverTypeContainer.setAttribute('class', 'recover-type-options');
     // recoverBrandForm.setAttribute('id','edit-brand-form')
-    mainContainer?.appendChild(recoverBrandContainer);
+    mainContainer?.appendChild(recoverTypeContainer);
     let div = document.createElement('div');
     div.setAttribute('class', 'mb-3');
-    recoverBrandContainer.appendChild(div);
+    recoverTypeContainer.appendChild(div);
     const newNameLabel = document.createElement('label');
     newNameLabel.setAttribute('class', 'form-label');
-    newNameLabel.textContent = `Do you want to recover the brand ${brandName}?`;
+    newNameLabel.textContent = `Do you want to recover the product type ${typeName}?`;
     div.appendChild(newNameLabel);
-    /*
-    const newNameInput = document.createElement('input')
-    newNameInput.setAttribute('class','form-control new-name-input')
-    newNameInput.setAttribute('name','newname')
-    newNameInput.value = brandName
-    div.appendChild(newNameInput)*/
-    /*
-        const formTextDiv = document.createElement('div')
-        formTextDiv.setAttribute('class','form-text')
-        formTextDiv.textContent = 'Choose the new name for the brand'
-        div.appendChild(formTextDiv)*/
     const buttonContainer = document.createElement('div');
     buttonContainer.setAttribute('class', 'button-container');
-    recoverBrandContainer.appendChild(buttonContainer);
-    // Hay que modificarle el nombre a este botón y hacerlo escuchador de eventos
-    const recoverBrandButton = document.createElement('button');
-    recoverBrandButton.setAttribute('class', 'btn btn-success');
-    recoverBrandButton.setAttribute('type', 'submit');
-    recoverBrandButton.textContent = 'Recover';
-    buttonContainer.appendChild(recoverBrandButton);
-    recoverBrandButton.addEventListener('click', async () => {
-        await fetch(`${FULL_APP_URL}/NewBrandServlet?recover-brand=true&brand-id=${brandId}`, {
+    recoverTypeContainer.appendChild(buttonContainer);
+    const recoverTypeButton = document.createElement('button');
+    recoverTypeButton.setAttribute('class', 'btn btn-success');
+    recoverTypeButton.setAttribute('type', 'submit');
+    recoverTypeButton.textContent = 'Recover';
+    buttonContainer.appendChild(recoverTypeButton);
+    recoverTypeButton.addEventListener('click', async () => {
+        await fetch(`${FULL_APP_URL}/NewTypeServlet?recover-type=true&product-type-id=${typeId}`, {
             method: "PUT"
         });
-        recoverBrandContainer.remove();
-        insertBrands();
+        recoverTypeContainer.remove();
+        insertProductTypes();
     });
     const cancelButton = document.createElement('button');
     cancelButton.setAttribute('class', 'btn btn-secondary');
     cancelButton.textContent = 'Cancel';
     buttonContainer.appendChild(cancelButton);
     cancelButton.addEventListener('click', async () => {
-        recoverBrandContainer.remove();
-        await insertBrands();
+        recoverTypeContainer.remove();
+        await insertProductTypes();
     });
-    /*
-        recoverBrandForm.addEventListener('submit',async (e)=>{
-            e.preventDefault()
-            /*
-            const formData = new FormData(editBrandForm)
-    
-            const newBrandName = Object.fromEntries(formData.entries())
-    
-            console.log(newBrandName)
-    
-            await editBrand(brandId,`${newBrandName.newname}`)
-    
-            await insertBrands()
-        })*/
 }
-function removeBrandsExceptOne(brandId) {
+function removeTypesExceptOne(typeId) {
     const allRows = bodyTable?.querySelectorAll('tr');
-    let brandIdCell;
+    let typeIdCell;
     let buttonCell;
     let buttons;
     if (allRows != undefined) {
         for (let row of allRows) {
-            brandIdCell = row.querySelector('th');
-            if (brandIdCell.textContent === `${brandId}`) { // Desabilitar botones para editar y borrar
+            typeIdCell = row.querySelector('th');
+            if (typeIdCell.textContent === `${typeId}`) { // Desabilitar botones para editar y borrar
                 buttonCell = row.querySelector('.button-cell');
                 buttons = buttonCell.querySelectorAll('button');
                 for (let button of buttons) {
@@ -95,39 +69,39 @@ function removeBrandsExceptOne(brandId) {
         }
     }
 }
-async function getBrands() {
+async function getProductTypes() {
     let response;
-    let brands;
-    response = await fetch(`${FULL_APP_URL}/ShowBrandsServlet?standing=false`);
+    let productTypes;
+    response = await fetch(`${FULL_APP_URL}/ShowTypesServlet?standing=false`);
     if (response) {
         if (!response.ok) {
             throw new Error(`HTTP error: ${response.status}`);
         }
-        brands = await response.json();
-        return brands;
+        productTypes = await response.json();
+        return productTypes;
     }
 }
-async function insertBrands() {
+async function insertProductTypes() {
     bodyTable?.querySelector('tr')?.remove();
-    const brands = await getBrands();
+    const productTypes = await getProductTypes();
     let row;
     let headerCell;
     let dataCell;
     let tableButton;
-    if (!brands) {
+    if (!productTypes) {
         return;
     }
-    for (let brand of brands) {
+    for (let type of productTypes) {
         row = document.createElement('tr');
         row.setAttribute('class', 'body-row');
         headerCell = document.createElement('th');
         headerCell.setAttribute('scope', 'row');
         headerCell.setAttribute('class', 'brand-id');
-        headerCell.textContent = `${brand.id}`;
+        headerCell.textContent = `${type.id}`;
         row.appendChild(headerCell);
         dataCell = document.createElement('td');
-        dataCell.setAttribute('class', 'brand-name');
-        dataCell.textContent = brand.name;
+        dataCell.setAttribute('class', 'product-type-name');
+        dataCell.textContent = type.name;
         row.appendChild(dataCell);
         dataCell = document.createElement('td');
         dataCell.setAttribute('class', 'button-cell');
@@ -136,21 +110,21 @@ async function insertBrands() {
         tableButton.setAttribute('title', 'Edit');
         dataCell.appendChild(tableButton);
         tableButton.addEventListener('click', () => {
-            removeBrandsExceptOne(brand.id);
-            recoverBrand(brand.id, brand.name);
+            removeTypesExceptOne(type.id);
+            recoverProductType(type.id, type.name);
         });
         tableButton = document.createElement('button');
         tableButton.setAttribute('class', 'table-button delete-button');
         tableButton.setAttribute('title', 'Delete');
         dataCell.appendChild(tableButton);
         tableButton.addEventListener('click', () => {
-            removeBrandsExceptOne(brand.id);
+            removeTypesExceptOne(type.id);
             const container = document.createElement('div');
-            container.setAttribute('class', 'container delete-brand-options');
+            container.setAttribute('class', 'container delete-type-options');
             mainContainer?.appendChild(container);
             const h6 = document.createElement('h6');
             container.appendChild(h6);
-            h6.textContent = `Do you want to send ${brand.name} to the recycle bin?`;
+            h6.textContent = `Do you want to send ${type.name} to the recycle bin?`;
             const buttonContainer = document.createElement('div');
             buttonContainer.setAttribute('class', 'button-container');
             container.appendChild(buttonContainer);
@@ -159,11 +133,11 @@ async function insertBrands() {
             buttonContainer.appendChild(yesButton);
             yesButton.textContent = 'Yes';
             yesButton.addEventListener('click', async () => {
-                await fetch(`${FULL_APP_URL}/NewBrandServlet?brand-id=${brand.id}&definitive=1`, {
+                await fetch(`${FULL_APP_URL}/NewTypeServlet?product-type-id=${type.id}&definitive=1`, {
                     method: 'DELETE'
                 });
                 container.remove();
-                insertBrands();
+                insertProductTypes();
             });
             const cancelButton = document.createElement('button');
             cancelButton.setAttribute('class', 'btn btn-secondary');
@@ -172,21 +146,27 @@ async function insertBrands() {
             cancelButton.addEventListener('click', () => {
                 bodyTable?.querySelector('tr');
                 container.remove();
-                insertBrands();
+                insertProductTypes();
             });
         });
         row.appendChild(dataCell);
         bodyTable?.appendChild(row);
     }
 }
-filterButton?.addEventListener('click', () => {
-    const filterInput = document.getElementById('filter-input');
-    const oldRows = bodyTable?.querySelectorAll('tr');
-    if (oldRows) {
-        for (let oldRow of oldRows) {
-            oldRow.remove();
+/*
+filterButton?.addEventListener('click',()=>{
+    const filterInput = document.getElementById('filter-input') as HTMLInputElement
+
+    const oldRows = bodyTable?.querySelectorAll('tr')
+
+    if(oldRows){
+        for(let oldRow of oldRows){
+            oldRow.remove()
+
         }
     }
-    insertBrands();
-});
-insertBrands();
+
+    insertProductTypes()
+    
+})*/
+insertProductTypes();
