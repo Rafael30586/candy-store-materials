@@ -1,6 +1,22 @@
 import { FULL_APP_URL } from './variables.js';
 const mainContainer = document.getElementById('main-container');
 const form = document.getElementById('add-brand-form');
+function displayError() {
+    const alertDiv = document.createElement('div');
+    alertDiv.setAttribute('class', 'alert alert-danger');
+    alertDiv.setAttribute('role', 'alert');
+    alertDiv.textContent = 'An error has ocurred';
+    mainContainer?.appendChild(alertDiv);
+    const input = form.querySelector('input');
+    if (input) {
+        input.value = '';
+    }
+    input?.setAttribute('disabled', 'true');
+    setTimeout(() => {
+        alertDiv.remove();
+        input?.removeAttribute('disabled');
+    }, 4000);
+}
 function formSubmitted(brandName) {
     const submitButton = form.querySelector('.btn');
     submitButton?.setAttribute('disabled', 'true');
@@ -18,13 +34,18 @@ function formSubmitted(brandName) {
         alert.remove();
     }, 4000);
 }
-form?.addEventListener('submit', async (e) => {
-    e.preventDefault();
+form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
     const formData = new FormData(form);
     const brandInfo = Object.fromEntries(formData.entries());
     console.log("Añadiendo marca a la base de datos");
-    await fetch(`${FULL_APP_URL}/NewBrandServlet?brand-name=${brandInfo.name}`, {
+    const response = await fetch(`${FULL_APP_URL}/NewBrandServlet?brand-name=${brandInfo.name}`, {
         method: 'POST'
     });
-    formSubmitted(`${brandInfo.name}`);
+    if (response.status === 201) {
+        formSubmitted(`${brandInfo.name}`);
+    }
+    if (response.status === 400) {
+        displayError();
+    }
 });
