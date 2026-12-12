@@ -72,7 +72,7 @@ function removeTypesExceptOne(typeId) {
 async function getProductTypes() {
     let response;
     let productTypes;
-    response = await fetch(`${FULL_APP_URL}/ShowTypesServlet?standing=false`);
+    response = await fetch(`${FULL_APP_URL}/ShowProductTypesServlet?standing=false`);
     if (response) {
         if (!response.ok) {
             throw new Error(`HTTP error: ${response.status}`);

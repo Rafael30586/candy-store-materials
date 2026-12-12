@@ -90,7 +90,7 @@ async function getProductTypes(filterCharacters) {
         response = await fetch(`${FULL_APP_URL}/ShowProductTypesServlet?standing=true`);
     }
     if (filterCharacters) {
-        response = await fetch(`${FULL_APP_URL}/ShowBrandsServlet?standing=true&name-fragment=${filterCharacters}`);
+        response = await fetch(`${FULL_APP_URL}/ShowProductTypesServlet?standing=true&name-fragment=${filterCharacters}`);
     }
     if (response) {
         if (!response.ok) {
@@ -153,7 +153,6 @@ async function insertProductTypes(filterCharacters) {
             buttonContainer.appendChild(yesButton);
             yesButton.textContent = 'Yes';
             yesButton.addEventListener('click', async () => {
-                // PArece haber un error con este fetch
                 await fetch(`${FULL_APP_URL}/NewTypeServlet?type-id=${productType.id}&definitive=0`, {
                     method: 'DELETE'
                 });
