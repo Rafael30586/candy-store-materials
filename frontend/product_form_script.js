@@ -3,7 +3,7 @@ const form = document.getElementById('form');
 const brandSelect = document.getElementById('brand-select');
 const productTypeSelect = document.getElementById('product-type-select');
 async function getBrands() {
-    const response = await fetch(`${FULL_APP_URL}/ShowBrandsServlet`);
+    const response = await fetch(`${FULL_APP_URL}/ShowBrandsServlet?standing=true&ordered-by-name=true`);
     if (!response.ok) {
         throw new Error(`HTTP error: ${response.status}`);
     }
@@ -11,7 +11,7 @@ async function getBrands() {
     return brands;
 }
 async function getProductTypes() {
-    const response = await fetch(`${FULL_APP_URL}/ShowProductTypesServlet`);
+    const response = await fetch(`${FULL_APP_URL}/ShowProductTypesServlet?standing=true&ordered-by-name=true`);
     if (!response.ok) {
         throw new Error(`HTTP error: ${response.status}`);
     }
