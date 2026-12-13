@@ -3,6 +3,25 @@ import {FULL_APP_URL} from './variables.js'
 const mainContainer = document.getElementById('main-container')
 const form = document.getElementById('add-product-type-form') as HTMLFormElement
 
+function displayError(){
+    const alertDiv = document.createElement('div')
+    alertDiv.setAttribute('class','alert alert-danger')
+    alertDiv.setAttribute('role','alert')
+    alertDiv.textContent = 'An error has ocurred'
+
+    mainContainer?.appendChild(alertDiv)
+    const input = form.querySelector('input')
+    if(input){
+        input.value = ''
+    }
+    input?.setAttribute('disabled','true')
+
+    setTimeout(()=>{
+        alertDiv.remove()
+        input?.removeAttribute('disabled')
+    },4000)
+}
+
 
 function formSubmitted(typeName: string){
     const submitButton = form.querySelector('.btn')
@@ -34,12 +53,17 @@ form?.addEventListener('submit',async(e)=>{
 
     const productTypeInfo = Object.fromEntries(formData.entries())
 
-    await fetch(`${FULL_APP_URL}/NewTypeServlet?type-name=${productTypeInfo.name}`,
+    const response = await fetch(`${FULL_APP_URL}/NewTypeServlet?type-name=${productTypeInfo.name}`,
         {
             method: 'POST'
         }
     )
 
-    formSubmitted(`${productTypeInfo.name}`)
+    if(response.status === 201){
+        formSubmitted(`${productTypeInfo.name}`)
+    }
+    if(response.status === 400){
+        displayError()
+    }
 
 })
