@@ -72,8 +72,10 @@ async function insertProducts(){
 
             dataCell = document.createElement('td')
             tableButton = document.createElement('button')
+            tableButton.setAttribute('class','table-button edit-button')
             dataCell.appendChild(tableButton)
             tableButton = document.createElement('button')
+            tableButton.setAttribute('class','table-button delete-button')
             dataCell.appendChild(tableButton)
             row.appendChild(dataCell)
              
