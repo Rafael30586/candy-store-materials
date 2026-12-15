@@ -1,0 +1,12 @@
+:root{
+    --form-background-color:#FFFFC2;
+}
+
+h1{
+    text-align: center;
+}
+
+.container{
+    max-width: 900px;
+}
+
