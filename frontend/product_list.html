@@ -16,14 +16,14 @@
         <div class="d-grid gap-2">
             <button class="btn btn-secondary" type="button" id="recycle-bin-button">Go to recycle bin</button>
         </div>
-        <div class="input-group mb-3">
-            <button class="btn btn-outline-secondary" type="button">Filter</button>
+        <div class="input-group mb-3" id="input-group">
+            <button class="btn btn-outline-secondary" type="button" id="filter-button">Filter</button>
             <select class="form-select" id="inputGroupSelect03" aria-label="Example select with button addon">
-                <option selected>Name</option>
-                <option value="1">Flavor</option>
-                <option value="2">Brand</option>
-                <option value="3">Type</option>
-                <option value="3">Measurment</option>
+                <option selected value="p.product_name">Name</option>
+                <option value="p.flavour">Flavor</option>
+                <option value="b.brand_name">Brand</option>
+                <option value="c.type_name">Type</option>
+                <option value="p.measurement">Measurment</option>
             </select>
             <input type="text" class="form-control" placeholder="characters" aria-label="Username" aria-describedby="basic-addon1">
         </div>

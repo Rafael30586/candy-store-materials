@@ -9,13 +9,23 @@ interface Product{
     measurement: 'units' | 'grams' | 'packages'
 }
 
-const tableBody = document.getElementById('table-body') 
+const tableBody = document.getElementById('table-body')
+const inputGroup = document.getElementById('input-group') 
+const filterButton = document.getElementById('filter-button')
 
-async function getProducts(): Promise<Product[] | undefined>{
+async function getProducts(criteria: string | undefined, fragment: string | undefined): Promise<Product[] | undefined>{
     let products: Product[]
     let response
 
     response = await fetch(`${FULL_APP_URL}/NewProductServlet?standing=true`)
+
+    if(!fragment){
+        response = await fetch(`${FULL_APP_URL}/NewProductServlet?standing=true`)
+    }else if(fragment.length === 0){
+        response = await fetch(`${FULL_APP_URL}/NewProductServlet?standing=true`)
+    }else{
+        response = await fetch(`${FULL_APP_URL}/NewProductServlet?standing=true&criteria=${criteria}&fragment=${fragment}`)
+    }
 
     if(response){
         products = await response.json()
@@ -24,7 +34,7 @@ async function getProducts(): Promise<Product[] | undefined>{
 }
 
 
-async function insertProducts(){
+async function insertProducts(criteria:string | undefined, fragment:string | undefined){
     let tableRows = tableBody?.querySelectorAll('tr')
 
     if (tableRows) {
@@ -33,7 +43,7 @@ async function insertProducts(){
         }
     }
 
-    const products = await getProducts()
+    const products = await getProducts(criteria,fragment)
     let row: HTMLTableRowElement
     let th: HTMLTableCellElement
     let dataCell: HTMLTableCellElement
@@ -84,4 +94,12 @@ async function insertProducts(){
     }
 }
 
-insertProducts()
+filterButton?.addEventListener('click',()=>{
+    const criteria = inputGroup?.querySelector('select')?.value
+    const characterFragment = inputGroup?.querySelector('input')?.value
+
+    insertProducts(criteria, characterFragment)
+    
+})
+
+insertProducts(undefined,undefined)

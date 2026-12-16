@@ -1,22 +1,33 @@
 import { FULL_APP_URL } from './variables.js';
 const tableBody = document.getElementById('table-body');
-async function getProducts() {
+const inputGroup = document.getElementById('input-group');
+const filterButton = document.getElementById('filter-button');
+async function getProducts(criteria, fragment) {
     let products;
     let response;
     response = await fetch(`${FULL_APP_URL}/NewProductServlet?standing=true`);
+    if (!fragment) {
+        response = await fetch(`${FULL_APP_URL}/NewProductServlet?standing=true`);
+    }
+    else if (fragment.length === 0) {
+        response = await fetch(`${FULL_APP_URL}/NewProductServlet?standing=true`);
+    }
+    else {
+        response = await fetch(`${FULL_APP_URL}/NewProductServlet?standing=true&criteria=${criteria}&fragment=${fragment}`);
+    }
     if (response) {
         products = await response.json();
         return products;
     }
 }
-async function insertProducts() {
+async function insertProducts(criteria, fragment) {
     let tableRows = tableBody?.querySelectorAll('tr');
     if (tableRows) {
         for (let row of tableRows) {
             row.remove();
         }
     }
-    const products = await getProducts();
+    const products = await getProducts(criteria, fragment);
     let row;
     let th;
     let dataCell;
@@ -54,4 +65,9 @@ async function insertProducts() {
         }
     }
 }
-insertProducts();
+filterButton?.addEventListener('click', () => {
+    const criteria = inputGroup?.querySelector('select')?.value;
+    const characterFragment = inputGroup?.querySelector('input')?.value;
+    insertProducts(criteria, characterFragment);
+});
+insertProducts(undefined, undefined);
