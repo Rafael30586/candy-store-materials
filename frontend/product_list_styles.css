@@ -37,3 +37,9 @@ h1{
     background-image: url('images/file-excel.svg');
     background-color: #F7674F;
 }
+
+.new-product-form{
+    background-color: var(--form-background-color);
+    padding: 10px;
+    border-radius: 5px;
+}
