@@ -47,6 +47,11 @@ h1{
     margin-right: auto;
 }
 
+.selected-attribute{
+    background-color: #0FB837;
+    color: aliceblue;
+}
+
 .cancel-form-button{
     margin-left: 10px;
 }

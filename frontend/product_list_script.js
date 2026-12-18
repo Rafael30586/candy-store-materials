@@ -87,7 +87,37 @@ function insertEditProductForm() {
     fieldFormText.setAttribute('class', 'form-text field-form-text');
     fieldFormText.textContent = `Set the new name for the selected product`;
     fieldInputContainer.appendChild(fieldFormText);
-    // Que se pinte de algún color el campo a editar
+    const selectedRowDataCells = tableBody?.querySelector('tr')?.querySelectorAll('td');
+    let dataCell2;
+    let dataCell3;
+    let dataCell4;
+    let dataCell5;
+    let dataCell6;
+    let lastDataCellSelected;
+    if (selectedRowDataCells) {
+        let dataCellCounter = 2;
+        for (let dataCell of selectedRowDataCells) {
+            if (dataCellCounter === 2) {
+                dataCell2 = dataCell;
+                dataCell2.setAttribute('class', 'table-active');
+                lastDataCellSelected = dataCell2;
+            }
+            else if (dataCellCounter === 3) {
+                dataCell3 = dataCell;
+            }
+            else if (dataCellCounter === 4) {
+                dataCell4 = dataCell;
+            }
+            else if (dataCellCounter === 5) {
+                dataCell5 = dataCell;
+            }
+            else if (dataCellCounter === 6) {
+                dataCell6 = dataCell;
+            }
+            dataCellCounter++;
+        }
+    }
+    // Que se pinte de algún color el campo a editar (Esto es prioridad)
     fieldSelect.addEventListener('change', async () => {
         let valueSelect;
         let valueOption;
@@ -99,12 +129,18 @@ function insertEditProductForm() {
                 fieldInput.setAttribute('class', 'form-control field-input');
                 fieldFormText.textContent = 'Set the new name for the selected product';
                 fieldInputContainer.replaceChild(fieldInput, childToBeReplaced);
+                dataCell2.setAttribute('class', 'table-active');
+                lastDataCellSelected.removeAttribute('class');
+                lastDataCellSelected = dataCell2;
                 break;
             case 'flavor':
                 fieldInput = document.createElement('input');
                 fieldInput.setAttribute('class', 'form-control field-input');
                 fieldFormText.textContent = 'Set the new flavor for the selected product';
                 fieldInputContainer.replaceChild(fieldInput, childToBeReplaced);
+                dataCell3.setAttribute('class', 'table-active');
+                lastDataCellSelected.removeAttribute('class');
+                lastDataCellSelected = dataCell3;
                 break;
             case 'brand':
                 valueSelect = document.createElement('select');
@@ -120,6 +156,9 @@ function insertEditProductForm() {
                 }
                 fieldFormText.textContent = 'Set the new brand for the selected product';
                 fieldInputContainer.replaceChild(valueSelect, childToBeReplaced);
+                dataCell4.setAttribute('class', 'table-active');
+                lastDataCellSelected.removeAttribute('class');
+                lastDataCellSelected = dataCell4;
                 break;
             case 'type':
                 valueSelect = document.createElement('select');
@@ -135,6 +174,9 @@ function insertEditProductForm() {
                 }
                 fieldFormText.textContent = 'Set the new type for the selected product';
                 fieldInputContainer.replaceChild(valueSelect, childToBeReplaced);
+                dataCell5.setAttribute('class', 'table-active');
+                lastDataCellSelected.removeAttribute('class');
+                lastDataCellSelected = dataCell5;
                 break;
             case 'measurement':
                 valueSelect = document.createElement('select');
@@ -153,6 +195,9 @@ function insertEditProductForm() {
                 valueSelect.appendChild(valueOption);
                 fieldFormText.textContent = 'Set the new measurement for the selected product';
                 fieldInputContainer.replaceChild(valueSelect, childToBeReplaced);
+                dataCell6.setAttribute('class', 'table-active');
+                lastDataCellSelected.removeAttribute('class');
+                lastDataCellSelected = dataCell6;
                 break;
         }
     });
