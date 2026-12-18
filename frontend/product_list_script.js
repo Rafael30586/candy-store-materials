@@ -38,6 +38,7 @@ async function getProductTypes(filterCharacters) {
 }
 function insertEditProductForm() {
     // completar este método
+    // Añadirle los botones de enviar y cancelar al formulario
     const mainContainer = document.getElementById('main-container');
     const form = document.createElement('form');
     form.setAttribute('class', 'new-product-form');
@@ -121,13 +122,39 @@ function insertEditProductForm() {
                 fieldInputContainer.replaceChild(valueSelect, childToBeReplaced);
                 break;
             case 'type':
-                ;
+                valueSelect = document.createElement('select');
+                valueSelect.setAttribute('class', 'form-select field-input');
+                const types = await getProductTypes(undefined);
+                if (types) {
+                    for (let type of types) {
+                        valueOption = document.createElement('option');
+                        valueOption.setAttribute('value', `${type.id}`);
+                        valueOption.textContent = type.name;
+                        valueSelect.appendChild(valueOption);
+                    }
+                }
+                fieldFormText.textContent = 'Set the new type for the selected product';
+                fieldInputContainer.replaceChild(valueSelect, childToBeReplaced);
                 break;
             case 'measurement':
-                ;
+                valueSelect = document.createElement('select');
+                valueSelect.setAttribute('class', 'form-select field-input');
+                valueOption = document.createElement('option');
+                valueOption.setAttribute('value', 'units');
+                valueOption.textContent = 'Units';
+                valueSelect.appendChild(valueOption);
+                valueOption = document.createElement('option');
+                valueOption.setAttribute('value', 'packages');
+                valueOption.textContent = 'Packages';
+                valueSelect.appendChild(valueOption);
+                valueOption = document.createElement('option');
+                valueOption.setAttribute('value', 'grams');
+                valueOption.textContent = 'Grams';
+                valueSelect.appendChild(valueOption);
+                fieldFormText.textContent = 'Set the new measurement for the selected product';
+                fieldInputContainer.replaceChild(valueSelect, childToBeReplaced);
                 break;
         }
-        // Completar este evento
     });
 }
 function removeProductsExceptOne(productId) {

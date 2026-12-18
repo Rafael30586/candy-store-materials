@@ -73,6 +73,7 @@ async function getProductTypes(filterCharacters: string | undefined): Promise<Pr
 
 function insertEditProductForm(){
     // completar este método
+    // Añadirle los botones de enviar y cancelar al formulario
     const mainContainer = document.getElementById('main-container')
 
     const form = document.createElement('form')
@@ -145,10 +146,13 @@ function insertEditProductForm(){
             fieldFormText.textContent = 'Set the new name for the selected product'
             fieldInputContainer.replaceChild(fieldInput, childToBeReplaced)
             ;break
+
             case 'flavor': fieldInput = document.createElement('input')
             fieldInput.setAttribute('class','form-control field-input')
             fieldFormText.textContent = 'Set the new flavor for the selected product' 
-            fieldInputContainer.replaceChild(fieldInput, childToBeReplaced) ;break
+            fieldInputContainer.replaceChild(fieldInput, childToBeReplaced) 
+            ;break
+
             case 'brand': valueSelect = document.createElement('select')
             valueSelect.setAttribute('class','form-select field-input')
             const brands = await getBrands(undefined)
@@ -163,10 +167,46 @@ function insertEditProductForm(){
             fieldFormText.textContent = 'Set the new brand for the selected product'
             fieldInputContainer.replaceChild(valueSelect,childToBeReplaced)
             ;break
-            case 'type': ;break
-            case 'measurement':;break    
+
+            case 'type': valueSelect = document.createElement('select')
+            valueSelect.setAttribute('class','form-select field-input')
+            const types = await getProductTypes(undefined)
+            if(types){
+                for(let type of types){
+                    valueOption = document.createElement('option')
+                    valueOption.setAttribute('value',`${type.id}`)
+                    valueOption.textContent = type.name
+                    valueSelect.appendChild(valueOption)
+                }
+            }
+            fieldFormText.textContent = 'Set the new type for the selected product'
+            fieldInputContainer.replaceChild(valueSelect,childToBeReplaced)
+            ;break
+
+            case 'measurement':
+            valueSelect = document.createElement('select')
+            valueSelect.setAttribute('class','form-select field-input')
+
+            valueOption = document.createElement('option')
+            valueOption.setAttribute('value','units')
+            valueOption.textContent = 'Units'
+            valueSelect.appendChild(valueOption)
+
+            valueOption = document.createElement('option')
+            valueOption.setAttribute('value','packages')
+            valueOption.textContent = 'Packages'
+            valueSelect.appendChild(valueOption)
+
+            valueOption = document.createElement('option')
+            valueOption.setAttribute('value','grams')
+            valueOption.textContent = 'Grams'
+            valueSelect.appendChild(valueOption)
+
+            fieldFormText.textContent = 'Set the new measurement for the selected product'
+            fieldInputContainer.replaceChild(valueSelect,childToBeReplaced)
+            ;break    
         }
-        // Completar este evento
+        
     })
 }
 
