@@ -38,7 +38,6 @@ async function getProductTypes(filterCharacters) {
 }
 function insertEditProductForm() {
     // completar este método
-    // Añadirle los botones de enviar y cancelar al formulario
     const mainContainer = document.getElementById('main-container');
     const form = document.createElement('form');
     form.setAttribute('class', 'new-product-form');
@@ -88,6 +87,7 @@ function insertEditProductForm() {
     fieldFormText.setAttribute('class', 'form-text field-form-text');
     fieldFormText.textContent = `Set the new name for the selected product`;
     fieldInputContainer.appendChild(fieldFormText);
+    // Que se pinte de algún color el campo a editar
     fieldSelect.addEventListener('change', async () => {
         let valueSelect;
         let valueOption;
@@ -156,6 +156,19 @@ function insertEditProductForm() {
                 break;
         }
     });
+    // Armar un evento para los cada botón de esta sección del código 
+    // (botones de formulario para editar producto)
+    const buttonContainer = document.createElement('div');
+    buttonContainer.setAttribute('class', 'container');
+    let formButton = document.createElement('button');
+    formButton.setAttribute('class', 'btn btn-success');
+    formButton.textContent = 'Accept';
+    buttonContainer.appendChild(formButton);
+    formButton = document.createElement('button');
+    formButton.setAttribute('class', 'btn btn-secondary cancel-form-button');
+    formButton.textContent = 'Cancel';
+    buttonContainer.appendChild(formButton);
+    form.appendChild(buttonContainer);
 }
 function removeProductsExceptOne(productId) {
     let tableRows = tableBody?.querySelectorAll('tr');
