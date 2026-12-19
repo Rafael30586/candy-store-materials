@@ -72,7 +72,6 @@ async function getProductTypes(filterCharacters: string | undefined): Promise<Pr
 }
 
 function insertEditProductForm(productId: number){
-    // completar este método
     const mainContainer = document.getElementById('main-container')
 
     const form = document.createElement('form')
@@ -257,8 +256,6 @@ function insertEditProductForm(productId: number){
         
     })
 
-    // Armar un evento para los cada botón de esta sección del código 
-    // (botones de formulario para editar producto)
     const buttonContainer = document.createElement('div')
     buttonContainer.setAttribute('class','container')
     let formButton = document.createElement('button')
@@ -332,6 +329,7 @@ async function getProducts(criteria: string | undefined, fragment: string | unde
 
 async function insertProducts(criteria:string | undefined, fragment:string | undefined){
     let tableRows = tableBody?.querySelectorAll('tr')
+    filterButton?.removeAttribute('disabled')
 
     if (tableRows) {
         for (let row of tableRows) {
@@ -377,14 +375,17 @@ async function insertProducts(criteria:string | undefined, fragment:string | und
             row.appendChild(dataCell)
 
             dataCell = document.createElement('td')
+            dataCell.setAttribute('class','button-cell')
             tableButton = document.createElement('button')
             tableButton.setAttribute('class','table-button edit-button')
             dataCell.appendChild(tableButton)
             tableButton.addEventListener('click',()=>{
                 removeProductsExceptOne(product.id)
-                // Completar este evento añadiendo el formulario
-                insertEditProductForm(product.id) // Buscar de pasar como argumento el id del producto
+                
+                insertEditProductForm(product.id) 
 
+                tableBody?.querySelector('tr')?.querySelector('.button-cell')?.remove()
+                filterButton?.setAttribute('disabled','true')
             })
             tableButton = document.createElement('button')
             tableButton.setAttribute('class','table-button delete-button')
