@@ -36,7 +36,7 @@ async function getProductTypes(filterCharacters) {
         return productTypes;
     }
 }
-function insertEditProductForm() {
+function insertEditProductForm(productId) {
     // completar este método
     const mainContainer = document.getElementById('main-container');
     const form = document.createElement('form');
@@ -51,22 +51,23 @@ function insertEditProductForm() {
     const fieldSelect = document.createElement('select');
     fieldSelect.setAttribute('class', 'form-select');
     fieldSelect.setAttribute('aria-label', 'Default select example');
+    fieldSelect.setAttribute('name', 'field');
     inputContainer.appendChild(fieldSelect);
     let option = document.createElement('option');
     option.setAttribute('selected', 'true');
-    option.setAttribute('value', 'name');
+    option.setAttribute('value', 'product_name');
     option.textContent = 'Name';
     fieldSelect.appendChild(option);
     option = document.createElement('option');
-    option.setAttribute('value', 'flavor');
+    option.setAttribute('value', 'flavour');
     option.textContent = 'Flavor';
     fieldSelect.appendChild(option);
     option = document.createElement('option');
-    option.setAttribute('value', 'brand');
+    option.setAttribute('value', 'brand_id');
     option.textContent = 'Brand';
     fieldSelect.appendChild(option);
     option = document.createElement('option');
-    option.setAttribute('value', 'type');
+    option.setAttribute('value', 'product_type_id');
     option.textContent = 'Type';
     fieldSelect.appendChild(option);
     option = document.createElement('option');
@@ -82,6 +83,7 @@ function insertEditProductForm() {
     form.appendChild(fieldInputContainer);
     let fieldInput = document.createElement('input');
     fieldInput.setAttribute('class', 'form-control field-input');
+    fieldInput.setAttribute('name', 'newValue');
     fieldInputContainer.appendChild(fieldInput);
     let fieldFormText = document.createElement('div');
     fieldFormText.setAttribute('class', 'form-text field-form-text');
@@ -117,34 +119,36 @@ function insertEditProductForm() {
             dataCellCounter++;
         }
     }
-    // Que se pinte de algún color el campo a editar (Esto es prioridad)
     fieldSelect.addEventListener('change', async () => {
         let valueSelect;
         let valueOption;
         let field = fieldSelect.value;
         let childToBeReplaced = fieldInputContainer.querySelector('.field-input');
         switch (field) {
-            case 'name':
+            case 'product_name':
                 fieldInput = document.createElement('input');
                 fieldInput.setAttribute('class', 'form-control field-input');
+                fieldInput.setAttribute('name', 'newValue');
                 fieldFormText.textContent = 'Set the new name for the selected product';
                 fieldInputContainer.replaceChild(fieldInput, childToBeReplaced);
                 dataCell2.setAttribute('class', 'table-active');
                 lastDataCellSelected.removeAttribute('class');
                 lastDataCellSelected = dataCell2;
                 break;
-            case 'flavor':
+            case 'flavour':
                 fieldInput = document.createElement('input');
                 fieldInput.setAttribute('class', 'form-control field-input');
                 fieldFormText.textContent = 'Set the new flavor for the selected product';
+                fieldInput.setAttribute('name', 'newValue');
                 fieldInputContainer.replaceChild(fieldInput, childToBeReplaced);
                 dataCell3.setAttribute('class', 'table-active');
                 lastDataCellSelected.removeAttribute('class');
                 lastDataCellSelected = dataCell3;
                 break;
-            case 'brand':
+            case 'brand_id':
                 valueSelect = document.createElement('select');
                 valueSelect.setAttribute('class', 'form-select field-input');
+                valueSelect.setAttribute('name', 'newValue');
                 const brands = await getBrands(undefined);
                 if (brands) {
                     for (let brand of brands) {
@@ -160,9 +164,10 @@ function insertEditProductForm() {
                 lastDataCellSelected.removeAttribute('class');
                 lastDataCellSelected = dataCell4;
                 break;
-            case 'type':
+            case 'product_type_id':
                 valueSelect = document.createElement('select');
                 valueSelect.setAttribute('class', 'form-select field-input');
+                valueSelect.setAttribute('name', 'newValue');
                 const types = await getProductTypes(undefined);
                 if (types) {
                     for (let type of types) {
@@ -181,6 +186,7 @@ function insertEditProductForm() {
             case 'measurement':
                 valueSelect = document.createElement('select');
                 valueSelect.setAttribute('class', 'form-select field-input');
+                valueSelect.setAttribute('name', 'newValue');
                 valueOption = document.createElement('option');
                 valueOption.setAttribute('value', 'units');
                 valueOption.textContent = 'Units';
@@ -212,8 +218,23 @@ function insertEditProductForm() {
     formButton = document.createElement('button');
     formButton.setAttribute('class', 'btn btn-secondary cancel-form-button');
     formButton.textContent = 'Cancel';
+    formButton.addEventListener('click', () => {
+        form.remove();
+        insertProducts(undefined, undefined);
+    });
     buttonContainer.appendChild(formButton);
     form.appendChild(buttonContainer);
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const formData = new FormData(form);
+        const productEditionInfo = Object.fromEntries(formData.entries());
+        console.log(productEditionInfo);
+        await fetch(`${FULL_APP_URL}/NewProductServlet?product-id=${productId}&new-value=${productEditionInfo.newValue}&field=${productEditionInfo.field}`, {
+            method: "PUT"
+        });
+        form.remove();
+        insertProducts(undefined, undefined);
+    });
 }
 function removeProductsExceptOne(productId) {
     let tableRows = tableBody?.querySelectorAll('tr');
@@ -284,7 +305,7 @@ async function insertProducts(criteria, fragment) {
             tableButton.addEventListener('click', () => {
                 removeProductsExceptOne(product.id);
                 // Completar este evento añadiendo el formulario
-                insertEditProductForm();
+                insertEditProductForm(product.id); // Buscar de pasar como argumento el id del producto
             });
             tableButton = document.createElement('button');
             tableButton.setAttribute('class', 'table-button delete-button');
