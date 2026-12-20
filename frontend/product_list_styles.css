@@ -38,7 +38,7 @@ h1{
     background-color: #F7674F;
 }
 
-.new-product-form{
+.new-product-form, .remove-product-container{
     background-color: var(--form-background-color);
     padding: 10px;
     border-radius: 5px;

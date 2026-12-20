@@ -262,6 +262,26 @@ async function getProducts(criteria, fragment) {
         return products;
     }
 }
+function insertRemoveProductForm() {
+    // completar este método
+    const mainContainer = document.getElementById('main-container');
+    const container = document.createElement('div');
+    container.setAttribute('class', 'remove-product-container');
+    mainContainer?.appendChild(container);
+    const h6 = document.createElement('h6');
+    h6.textContent = 'Do you want to send the selected product to the recycle bin?';
+    container.appendChild(h6);
+    // Convertir a los botones en escuchadores de eventos
+    let button = document.createElement('button');
+    button.setAttribute('class', 'btn btn-success');
+    button.textContent = 'Yes';
+    container.appendChild(button);
+    button = document.createElement('button');
+    button.setAttribute('class', 'btn btn-secondary cancel-form-button');
+    button.textContent = 'No';
+    container.appendChild(button);
+    tableBody?.querySelector('tr')?.querySelector('.button-cell')?.remove();
+}
 async function insertProducts(criteria, fragment) {
     let tableRows = tableBody?.querySelectorAll('tr');
     filterButton?.removeAttribute('disabled');
@@ -310,6 +330,11 @@ async function insertProducts(criteria, fragment) {
             tableButton = document.createElement('button');
             tableButton.setAttribute('class', 'table-button delete-button');
             dataCell.appendChild(tableButton);
+            tableButton.addEventListener('click', () => {
+                // completar este evento
+                removeProductsExceptOne(product.id);
+                insertRemoveProductForm();
+            });
             row.appendChild(dataCell);
             tableBody?.appendChild(row);
         }
