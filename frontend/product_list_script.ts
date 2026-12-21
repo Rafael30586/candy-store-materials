@@ -326,7 +326,7 @@ async function getProducts(criteria: string | undefined, fragment: string | unde
     }
 }
 
-function insertRemoveProductForm(){
+function insertRemoveProductForm(productId: number){
     // completar este método
     const mainContainer = document.getElementById('main-container')
     const container = document.createElement('div')
@@ -341,6 +341,15 @@ function insertRemoveProductForm(){
     let button = document.createElement('button')
     button.setAttribute('class','btn btn-success')
     button.textContent = 'Yes'
+    button.addEventListener('click',async()=>{
+        await fetch(`${FULL_APP_URL}/NewProductServlet?product-id=${productId}&definitive=0`,
+            {
+                method: 'DELETE'
+            }
+        )
+        container.remove()
+        insertProducts(undefined,undefined)
+    })
     container.appendChild(button)
     button = document.createElement('button')
     button.setAttribute('class','btn btn-secondary cancel-form-button')
@@ -417,7 +426,7 @@ async function insertProducts(criteria:string | undefined, fragment:string | und
             tableButton.addEventListener('click',()=>{
                 // completar este evento
                 removeProductsExceptOne(product.id)
-                insertRemoveProductForm()
+                insertRemoveProductForm(product.id)
             })
             row.appendChild(dataCell)
              
