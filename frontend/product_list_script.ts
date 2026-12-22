@@ -354,6 +354,10 @@ function insertRemoveProductForm(productId: number){
     button = document.createElement('button')
     button.setAttribute('class','btn btn-secondary cancel-form-button')
     button.textContent = 'No'
+    button.addEventListener('click',()=>{
+        container.remove()
+        insertProducts(undefined, undefined)
+    })
     container.appendChild(button)
     
     tableBody?.querySelector('tr')?.querySelector('.button-cell')?.remove()
