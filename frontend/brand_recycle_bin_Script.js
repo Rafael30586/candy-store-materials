@@ -6,12 +6,6 @@ const backToListButton = document.getElementById('back-to-list-button');
 backToListButton?.addEventListener('click', () => {
     window.location.href = '/brand_list.html';
 });
-async function editBrand(brandId, brandName) {
-    await fetch(`${FULL_APP_URL}/NewBrandServlet?brand-id=${brandId}&new-name=${brandName}`, {
-        method: 'PUT'
-    });
-    document.getElementById('edit-brand-form')?.remove();
-}
 function recoverBrand(brandId, brandName) {
     const recoverBrandContainer = document.createElement('div');
     // const recoverBrandForm = document.createElement('form')
@@ -25,21 +19,9 @@ function recoverBrand(brandId, brandName) {
     newNameLabel.setAttribute('class', 'form-label');
     newNameLabel.textContent = `Do you want to recover the brand ${brandName}?`;
     div.appendChild(newNameLabel);
-    /*
-    const newNameInput = document.createElement('input')
-    newNameInput.setAttribute('class','form-control new-name-input')
-    newNameInput.setAttribute('name','newname')
-    newNameInput.value = brandName
-    div.appendChild(newNameInput)*/
-    /*
-        const formTextDiv = document.createElement('div')
-        formTextDiv.setAttribute('class','form-text')
-        formTextDiv.textContent = 'Choose the new name for the brand'
-        div.appendChild(formTextDiv)*/
     const buttonContainer = document.createElement('div');
     buttonContainer.setAttribute('class', 'button-container');
     recoverBrandContainer.appendChild(buttonContainer);
-    // Hay que modificarle el nombre a este botón y hacerlo escuchador de eventos
     const recoverBrandButton = document.createElement('button');
     recoverBrandButton.setAttribute('class', 'btn btn-success');
     recoverBrandButton.setAttribute('type', 'submit');
@@ -60,20 +42,6 @@ function recoverBrand(brandId, brandName) {
         recoverBrandContainer.remove();
         await insertBrands();
     });
-    /*
-        recoverBrandForm.addEventListener('submit',async (e)=>{
-            e.preventDefault()
-            /*
-            const formData = new FormData(editBrandForm)
-    
-            const newBrandName = Object.fromEntries(formData.entries())
-    
-            console.log(newBrandName)
-    
-            await editBrand(brandId,`${newBrandName.newname}`)
-    
-            await insertBrands()
-        })*/
 }
 function removeBrandsExceptOne(brandId) {
     const allRows = bodyTable?.querySelectorAll('tr');
@@ -179,14 +147,20 @@ async function insertBrands() {
         bodyTable?.appendChild(row);
     }
 }
-filterButton?.addEventListener('click', () => {
-    const filterInput = document.getElementById('filter-input');
-    const oldRows = bodyTable?.querySelectorAll('tr');
-    if (oldRows) {
-        for (let oldRow of oldRows) {
-            oldRow.remove();
+/*
+filterButton?.addEventListener('click',()=>{
+    const filterInput = document.getElementById('filter-input') as HTMLInputElement
+
+    const oldRows = bodyTable?.querySelectorAll('tr')
+
+    if(oldRows){
+        for(let oldRow of oldRows){
+            oldRow.remove()
+
         }
     }
-    insertBrands();
-});
+
+    insertBrands()
+    
+})*/
 insertBrands();

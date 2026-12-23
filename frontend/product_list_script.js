@@ -263,7 +263,6 @@ async function getProducts(criteria, fragment) {
     }
 }
 function insertRemoveProductForm(productId) {
-    // completar este método
     const mainContainer = document.getElementById('main-container');
     const container = document.createElement('div');
     container.setAttribute('class', 'remove-product-container');
@@ -271,7 +270,6 @@ function insertRemoveProductForm(productId) {
     const h6 = document.createElement('h6');
     h6.textContent = 'Do you want to send the selected product to the recycle bin?';
     container.appendChild(h6);
-    // Convertir a los botones en escuchadores de eventos
     let button = document.createElement('button');
     button.setAttribute('class', 'btn btn-success');
     button.textContent = 'Yes';
