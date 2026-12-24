@@ -6,7 +6,9 @@ interface Product{
     flavor: string
     brand: string
     type: string
-    measurement: 'units' | 'grams' | 'packages'
+    measurement: 'units' | 'grams' | 'cubic centimeters'
+    packaging: string
+    packageSize: number
 }
 
 interface Brand{
@@ -322,6 +324,7 @@ async function getProducts(criteria: string | undefined, fragment: string | unde
 
     if(response){
         products = await response.json()
+        console.log(products)
         return products
     }
 }
@@ -389,25 +392,29 @@ async function insertProducts(criteria:string | undefined, fragment:string | und
             dataCell = document.createElement('td')
             dataCell.textContent = `${product.name}`
             row.appendChild(dataCell)
-
-            
+      
             dataCell = document.createElement('td')
             dataCell.textContent = `${product.flavor}`
             row.appendChild(dataCell)
-
             
             dataCell = document.createElement('td')
             dataCell.textContent = `${product.brand}`
             row.appendChild(dataCell)
-
             
             dataCell = document.createElement('td')
             dataCell.textContent = `${product.type}`
             row.appendChild(dataCell)
-
             
             dataCell = document.createElement('td')
             dataCell.textContent = `${product.measurement}`
+            row.appendChild(dataCell)
+
+            dataCell = document.createElement('td')
+            dataCell.textContent = `${product.packaging}`
+            row.appendChild(dataCell)
+
+            dataCell = document.createElement('td')
+            dataCell.textContent = `${product.packageSize}`
             row.appendChild(dataCell)
 
             dataCell = document.createElement('td')

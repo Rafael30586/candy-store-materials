@@ -259,6 +259,7 @@ async function getProducts(criteria, fragment) {
     }
     if (response) {
         products = await response.json();
+        console.log(products);
         return products;
     }
 }
@@ -324,6 +325,12 @@ async function insertProducts(criteria, fragment) {
             row.appendChild(dataCell);
             dataCell = document.createElement('td');
             dataCell.textContent = `${product.measurement}`;
+            row.appendChild(dataCell);
+            dataCell = document.createElement('td');
+            dataCell.textContent = `${product.packaging}`;
+            row.appendChild(dataCell);
+            dataCell = document.createElement('td');
+            dataCell.textContent = `${product.packageSize}`;
             row.appendChild(dataCell);
             dataCell = document.createElement('td');
             dataCell.setAttribute('class', 'button-cell');
